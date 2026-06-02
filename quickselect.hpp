@@ -1,0 +1,37 @@
+#pragma once
+#include "partition.hpp"
+#include <random>
+
+std::mt19937 gen(std::random_device{}()); // Standard mersenne_twister_engine seeded with rd()
+
+template <typename It>
+void quickselect(It arr_start,It which, It arr_end){
+    // if(arr_start == arr_end)
+    // std::cout << "called, gap is " << arr_end - arr_start << "\n";
+    int size = arr_end - arr_start;
+    std::uniform_int_distribution<> dist(0,size-1);
+
+    //Uniformly choose a random value (by index) as the pivot
+    auto piv = (arr_start + dist(gen));
+
+
+    auto new_pos = partition(arr_start,arr_end,piv);
+
+    if(which < new_pos){
+        return quickselect(arr_start, which, new_pos);
+    }else if(which==new_pos){
+        return;
+    }else{
+        return quickselect(new_pos+1, which, arr_end);
+    }
+
+    // auto pivot_locs = fancy_partition(arr_start,arr_end,piv);
+
+    // if(which < pivot_locs.first){
+    //     return quickselect(arr_start,which, pivot_locs.first);
+    // }else if(which < pivot_locs.second){
+    //     return;
+    // }else{
+    //     return quickselect(pivot_locs.second, which, arr_end);
+    // }
+}
