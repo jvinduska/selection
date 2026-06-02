@@ -6,6 +6,7 @@
 #include <iostream>
 #include <chrono>
 #include <fstream>
+#include <string>
 
 #include "pieselect.hpp"
 #include "quickselect.hpp"
@@ -40,20 +41,20 @@ std::vector<int>* get_rand_vector(int size, unsigned int seed){
 
 //Authors used 10,000,000 randomly permuted distinct integers; 1000 trials
 template <typename Func>
-std::vector<int64_t>* time_runs(int trials, Func func) {
+std::vector<int64_t>* time_runs(int trials, Func func, int arr_size = 10'000'000) {
     unsigned int start_seed = 123456;
     auto times = new std::vector<int64_t> (trials);
 
     for(int i = 0; i < trials; i++){
 
-        auto v = get_rand_vector(10000000, start_seed + i);
+        auto v = get_rand_vector(arr_size, start_seed + i);
 
 
         // Record start time
         auto start = std::chrono::high_resolution_clock::now();
 
         // Code to measure
-        func((*v).begin(), (*v).begin() + (5000000), (*v).end());
+        func((*v).begin(), (*v).begin() + (arr_size/2), (*v).end());
 
         // Record end time
         auto end = std::chrono::high_resolution_clock::now();
@@ -64,27 +65,51 @@ std::vector<int64_t>* time_runs(int trials, Func func) {
         (*times)[i] = duration.count();
         // std::cout << "Time taken: " << duration.count() << "ms" << std::endl;
 
+        if(i+1 % 50 == 0){
+            std::cout << "Completed " << i+1 << " runs\n";
+        }
         delete v;
     }
 
     return times;
 }
 
-int main() {
+int main(int argc, char** argv) {
+    if( argc > 4 ){
+        std::cerr << "usage: ./main output.csv num_trials array_size\n";
+        return 1;
+    }
+    std::string outfile = "output.csv";
+
+    if(argc >= 2){
+        outfile = argv[1];
+    }
+
     int trials = 100;
-    std::cout << "quickselect: \n";
-    auto q_times = time_runs(trials, quickselect<std::vector<int>::iterator>);
-    std::cout << "median of medians: \n";
-    auto mom_times = time_runs(trials, med_of_med<std::vector<int>::iterator>);
-    std::cout << "PIE: \n";
-    auto PIE_times = time_runs(trials, PIE_select<std::vector<int>::iterator>);
-    std::cout << "nth_element: \n";
-    auto nth_times = time_runs(trials, std::nth_element<std::vector<int>::iterator>);
+    if(argc >= 3){
+        trials = std::stoi(argv[2]);
+    }
+
+    int arr_size = 10'000'000;
+    if(argc >= 4){
+        arr_size = std::stoi(argv[3]);
+    }
+    std::cout << "Running " << trials << " trials on array size " << arr_size << "\n";
+
+    std::cout << "on quickselect... \n";
+    auto q_times = time_runs(trials, quickselect<std::vector<int>::iterator>,arr_size);
+    std::cout << "on median of medians... \n";
+    auto mom_times = time_runs(trials, med_of_med<std::vector<int>::iterator>,arr_size);
+    std::cout << "on SLAP... \n";
+    auto PIE_times = time_runs(trials, PIE_select<std::vector<int>::iterator>,arr_size);
+    std::cout << "on nth_element... \n";
+    auto nth_times = time_runs(trials, std::nth_element<std::vector<int>::iterator>,arr_size);
 
 
 
-     std::ofstream file("results2.csv");
-    file << "quickselect, med_of_med, SLAP, std::nth,\n ";
+    std::ofstream file(outfile);
+    file << "Trials:," << trials << ",Array Size:," << arr_size << ",\n";
+    file << "quickselect, med_of_med, SLAP, std::nth,\n";
     // file << "algorithm, time(ms),\n ";
     for (size_t i = 0; i < (*q_times).size(); ++i)
     {
@@ -92,10 +117,10 @@ int main() {
         // file << "MoM, " << (*mom_times)[i] << ",\n ";
         // file << "SLAP, " << (*PIE_times)[i] << ",\n ";
         // file << "nth, " << (*nth_times)[i] << ",\n ";
-        file << (*q_times)[i] << ", ";
-        file << (*mom_times)[i] << ", ";
-        file << (*PIE_times)[i] << ", ";
-        file << (*nth_times)[i] << ",\n ";
+        file << (*q_times)[i] << ",";
+        file << (*mom_times)[i] << ",";
+        file << (*PIE_times)[i] << ",";
+        file << (*nth_times)[i] << ",\n";
 
     }
 
