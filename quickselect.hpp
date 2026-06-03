@@ -4,6 +4,8 @@
 
 std::mt19937 gen(std::random_device{}()); // Standard mersenne_twister_engine seeded with rd()
 
+// bool verbose = false;
+
 template <typename It>
 void quickselect(It arr_start,It which, It arr_end){
     // if(arr_start == arr_end)
@@ -17,6 +19,10 @@ void quickselect(It arr_start,It which, It arr_end){
 
     auto new_pos = partition(arr_start,arr_end,piv);
 
+    // if(verbose){
+    //     std::cout << "pivot is " << new_pos - arr_start << "after start;\n";
+    //     std::cout << "pivot is " << arr_end - new_pos << "before end;\n";
+    // }
     if(which < new_pos){
         return quickselect(arr_start, which, new_pos);
     }else if(which==new_pos){

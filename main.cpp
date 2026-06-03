@@ -47,14 +47,28 @@ std::vector<int64_t>* time_runs(int trials, Func func, int arr_size = 10'000'000
 
     for(int i = 0; i < trials; i++){
 
+        // std::cout << "Live!";
+
+        if( (i+1) % 25 == 0){
+            std::cout << "Starting run " << i+1 << std::endl;
+        }
+
         auto v = get_rand_vector(arr_size, start_seed + i);
 
+        // std::cout << "First element is " << *((*v).begin()) << "\n";
 
         // Record start time
         auto start = std::chrono::high_resolution_clock::now();
 
         // Code to measure
+        // if(i == 23){
+        //     verbose = true;
+        //     quickselect<std::vector<int>::iterator>((*v).begin(), (*v).begin() + (arr_size/2), (*v).end());
+        //     verbose = false;
+
+        // }else{
         func((*v).begin(), (*v).begin() + (arr_size/2), (*v).end());
+        // }
 
         // Record end time
         auto end = std::chrono::high_resolution_clock::now();
@@ -64,10 +78,8 @@ std::vector<int64_t>* time_runs(int trials, Func func, int arr_size = 10'000'000
 
         (*times)[i] = duration.count();
         // std::cout << "Time taken: " << duration.count() << "ms" << std::endl;
+        // std::cout << "Median is: " << *((*v).begin() + (arr_size/2)) << "\n";
 
-        if(i+1 % 50 == 0){
-            std::cout << "Completed " << i+1 << " runs\n";
-        }
         delete v;
     }
 
