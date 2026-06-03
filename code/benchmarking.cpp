@@ -8,7 +8,7 @@
 #include <fstream>
 #include <string>
 
-#include "pieselect.hpp"
+#include "slapselect.hpp"
 #include "quickselect.hpp"
 #include "med_of_med.hpp"
 
@@ -108,7 +108,7 @@ int main(int argc, char** argv) {
     std::cout << "on median of medians... \n";
     auto mom_times = time_runs(trials, med_of_med<std::vector<int>::iterator>,arr_size);
     std::cout << "on SLAP... \n";
-    auto PIE_times = time_runs(trials, PIE_select<std::vector<int>::iterator>,arr_size);
+    auto SLAP_times = time_runs(trials, SLAP_select<std::vector<int>::iterator>,arr_size);
     std::cout << "on nth_element... \n";
     auto nth_times = time_runs(trials, std::nth_element<std::vector<int>::iterator>,arr_size);
 
@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
         // file << "nth, " << (*nth_times)[i] << ",\n ";
         file << (*q_times)[i] << ",";
         file << (*nth_times)[i] << ",";
-        file << (*PIE_times)[i] << ",";
+        file << (*SLAP_times)[i] << ",";
         file << (*mom_times)[i] << "\n";
     }
 

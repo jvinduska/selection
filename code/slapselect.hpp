@@ -7,7 +7,7 @@
 
 
 template <typename It>
-void PIE_select(It arr_start,It which, It arr_end){
+void SLAP_select(It arr_start,It which, It arr_end){
     auto original_end = arr_end;
 
     auto put = arr_start;
@@ -89,20 +89,20 @@ void PIE_select(It arr_start,It which, It arr_end){
 
 
     if(which < new_pos){
-        return PIE_select(arr_start, which, new_pos);
+        return SLAP_select(arr_start, which, new_pos);
     }else if(which==new_pos){
         return;
     }else{
-        return PIE_select(new_pos+1, which, original_end);
+        return SLAP_select(new_pos+1, which, original_end);
     }
 
     //From the fancy select
     // if(which < pivot_locs.first){
-    //     return PIE_select(arr_start,which, pivot_locs.first);
+    //     return SLAP_select(arr_start,which, pivot_locs.first);
     // }else if(which < pivot_locs.second){
     //     return;
     // }else{
-    //     return PIE_select(pivot_locs.second, which, original_end);
+    //     return SLAP_select(pivot_locs.second, which, original_end);
     // }
 
 }
