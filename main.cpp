@@ -14,7 +14,8 @@
 
 std::vector<int> nums = {9, 1, 8, 2, 7, 3, 6, 4, 5};
 
-
+//Used for array generation and for quickselect pivot
+unsigned int start_seed = 123456;
 
 
 std::vector<int>* get_rand_vector(int size, unsigned int seed){
@@ -42,7 +43,6 @@ std::vector<int>* get_rand_vector(int size, unsigned int seed){
 //Authors used 10,000,000 randomly permuted distinct integers; 1000 trials
 template <typename Func>
 std::vector<int64_t>* time_runs(int trials, Func func, int arr_size = 10'000'000) {
-    unsigned int start_seed = 123456;
     auto times = new std::vector<int64_t> (trials);
 
     for(int i = 0; i < trials; i++){
@@ -55,21 +55,12 @@ std::vector<int64_t>* time_runs(int trials, Func func, int arr_size = 10'000'000
 
         auto v = get_rand_vector(arr_size, start_seed + i);
 
-        // std::cout << "First element is " << *((*v).begin()) << "\n";
 
         // Record start time
         auto start = std::chrono::high_resolution_clock::now();
 
-        // Code to measure
-        // if(i == 23){
-        //     verbose = true;
-        //     quickselect<std::vector<int>::iterator>((*v).begin(), (*v).begin() + (arr_size/2), (*v).end());
-        //     verbose = false;
-
-        // }else{
         func((*v).begin(), (*v).begin() + (arr_size/2), (*v).end());
-        // }
-
+        
         // Record end time
         auto end = std::chrono::high_resolution_clock::now();
 
@@ -108,6 +99,10 @@ int main(int argc, char** argv) {
     }
     std::cout << "Running " << trials << " trials on array size " << arr_size << "\n";
 
+
+    //Seed the random value for quickselect pivot
+    quickselect_gen = std::mt19937(start_seed);
+
     std::cout << "on quickselect... \n";
     auto q_times = time_runs(trials, quickselect<std::vector<int>::iterator>,arr_size);
     std::cout << "on median of medians... \n";
@@ -120,8 +115,8 @@ int main(int argc, char** argv) {
 
 
     std::ofstream file(outfile);
-    file << "Trials:," << trials << ",Array Size:," << arr_size << ",\n";
-    file << "quickselect, med_of_med, SLAP, std::nth,\n";
+    file << "Trials:," << trials << ",Array Size:," << arr_size << "\n";
+    file << "quickselect,std::nth,SLAP,med_of_med\n";
     // file << "algorithm, time(ms),\n ";
     for (size_t i = 0; i < (*q_times).size(); ++i)
     {
@@ -130,18 +125,10 @@ int main(int argc, char** argv) {
         // file << "SLAP, " << (*PIE_times)[i] << ",\n ";
         // file << "nth, " << (*nth_times)[i] << ",\n ";
         file << (*q_times)[i] << ",";
-        file << (*mom_times)[i] << ",";
+        file << (*nth_times)[i] << ",";
         file << (*PIE_times)[i] << ",";
-        file << (*nth_times)[i] << ",\n";
-
+        file << (*mom_times)[i] << "\n";
     }
-
-    // int n = 23;
-    // int nth = 4;
-    // auto v = get_rand_vector(n,1);
-    // med_of_med((*v).begin(), (*v).begin() + (nth-1), (*v).end());
-    // PIE_select((*v).begin(), (*v).begin() + 3, (*v).end());
-
 
 
     // std::vector<int> nums = {9, 1, 8, 2, 7, 3, 6, 4, 5};
@@ -166,13 +153,6 @@ int main(int argc, char** argv) {
     // std::cout << "\n";
 
 
-    // partition(v->begin(),v->end(),(v->begin())+10);
-    
-    // std::cout << "Array after partition:\n";
-    // for (int n : (*v)) {
-    //     std::cout << n << " ";
-    // }
-    // std::cout << "\n";
 
 }
 

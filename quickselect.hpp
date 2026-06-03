@@ -2,7 +2,7 @@
 #include "partition.hpp"
 #include <random>
 
-std::mt19937 gen(std::random_device{}()); // Standard mersenne_twister_engine seeded with rd()
+std::mt19937 quickselect_gen(std::random_device{}()); // Standard mersenne_twister_engine seeded with rd()
 
 // bool verbose = false;
 
@@ -14,7 +14,7 @@ void quickselect(It arr_start,It which, It arr_end){
     std::uniform_int_distribution<> dist(0,size-1);
 
     //Uniformly choose a random value (by index) as the pivot
-    auto piv = (arr_start + dist(gen));
+    auto piv = (arr_start + dist(quickselect_gen));
 
 
     auto new_pos = partition(arr_start,arr_end,piv);

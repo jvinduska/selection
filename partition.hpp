@@ -38,7 +38,7 @@ inline void eswap(It a, It b){
 
 //Hoare partitioning for better efficiency
 //Modified slightly to accumulate the pivot values to the left of the final pivot
-//As otherwise we must count the number of pivot values on each side
+//As otherwise we must count the number of pivot values on each side to correctly do selection
 template <typename It>
 It partition(It arr_start, It arr_end, It pivot){
     //Swap the pivot to the start so we can correctly place it at the end
