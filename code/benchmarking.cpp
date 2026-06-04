@@ -9,8 +9,10 @@
 #include <string>
 
 #include "slapselect.hpp"
+#include "skewslap.hpp"
 #include "quickselect.hpp"
 #include "med_of_med.hpp"
+#include "CDhybrid.hpp"
 
 std::vector<int> nums = {9, 1, 8, 2, 7, 3, 6, 4, 5};
 
@@ -111,12 +113,15 @@ int main(int argc, char** argv) {
     auto SLAP_times = time_runs(trials, SLAP_select<std::vector<int>::iterator>,arr_size);
     std::cout << "on nth_element... \n";
     auto nth_times = time_runs(trials, std::nth_element<std::vector<int>::iterator>,arr_size);
-
-
+    std::cout << "on CDhybrid... \n";
+    auto hybrid_times = time_runs(trials, CD_hybrid<std::vector<int>::iterator>,arr_size);
+    // std::cout << "on skew_SLAP... \n";
+    // auto skew_times = time_runs(trials, skew_SLAP_select<std::vector<int>::iterator>,arr_size);
 
     std::ofstream file(outfile);
     file << "Trials:," << trials << ",Array Size:," << arr_size << "\n";
-    file << "quickselect,std::nth,SLAP,med_of_med\n";
+    file << "quickselect,std::nth,SLAP,med_of_med,CDhybrid\n";
+    // file << "quickselect,SLAP,skew_SLAP\n";
     // file << "algorithm, time(ms),\n ";
     for (size_t i = 0; i < (*q_times).size(); ++i)
     {
@@ -127,7 +132,9 @@ int main(int argc, char** argv) {
         file << (*q_times)[i] << ",";
         file << (*nth_times)[i] << ",";
         file << (*SLAP_times)[i] << ",";
-        file << (*mom_times)[i] << "\n";
+        file << (*mom_times)[i] << ",";
+        file << (*hybrid_times)[i] << "\n";
+        // file << (*skew_times)[i] << "\n";
     }
 
 

@@ -75,18 +75,8 @@ void SLAP_select(It arr_start,It which, It arr_end){
     // std::cout << "\n";
 
     //Using the standard partition to save on comparision counts
-    // auto pivot_locs = fancy_partition(arr_start,original_end, arr_start);
     auto new_pos = partition(arr_start,original_end, arr_start);
-
-    // std::cout << "first points to " << *(pivot_locs.first) << "\n";
-    // std::cout << "second points to " << *(pivot_locs.second) << "\n";
-
-    // std::cout << "Array after partition on " << *(pivot_locs.first) << "\n";
-    // for (auto p = arr_start; p<original_end;p++) {
-    //     std::cout << *p << " ";
-    // }
-    // std::cout << "\n";
-
+    // auto pivot_locs = fancy_partition(arr_start,original_end, arr_start);
 
     if(which < new_pos){
         return SLAP_select(arr_start, which, new_pos);
