@@ -1,6 +1,14 @@
 # Fdb version 4
-["pdflatex"] 1779824664.85598 "/home/joseph/Writeups/selection.tex" "selection.pdf" "selection" 1779824665.61517 0
-  "/home/joseph/Writeups/selection.tex" 1779824662.93416 22480 8700f03f617187a26f29c5634e48fbed ""
+["bibtex selection"] 1780775100.79607 "selection.aux" "selection.bbl" "selection" 1780775165.12206 0
+  "./references.bib" 1780774127.39794 8276 ed94a7870c20c8bef35bf953769f13c4 ""
+  "/usr/local/texlive/2025/texmf-dist/bibtex/bst/base/plain.bst" 1292289607 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
+  "selection.aux" 1780775164.82027 2557 eecedf4a18a242b303e7deac3c6a3050 "pdflatex"
+  (generated)
+  "selection.bbl"
+  "selection.blg"
+  (rewritten before read)
+["pdflatex"] 1780775164.10443 "/home/joseph/selection/writeup/selection.tex" "selection.pdf" "selection" 1780775165.12236 0
+  "/home/joseph/selection/writeup/selection.tex" 1780775163.84418 29507 afb4346c60e6c48fa4f88ba6fa66cd9e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1246382020 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
@@ -33,6 +41,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1136768653 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmti8.tfm" 1136768653 1504 1747189e0441d1c18f3ea56fafc1c480 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt10.tfm" 1136768653 768 1321e9409b4137d6fb428ac9dc956269 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmtt8.tfm" 1136768653 768 d7b9a2629a0c353102ad947dc9221d49 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/esvect/vect10.tfm" 1238776476 372 07da2e555f4c8dac959d0bb59cacb4dc ""
@@ -65,6 +74,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1248133631 37944 359e864bd06cde3b1cf57bb20757fb06 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb" 1248133631 35660 fb24af7afbadb71801619f1415838111 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb" 1248133631 31099 c85edf1dd5b9e826d67c9c7293b6786c ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb" 1248133631 31764 459c573c03a4949a528c2cc7f557e217 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
@@ -217,9 +227,12 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1758654783 5528139 daf1353d2d3d7fed9df2ebbf1b26218e ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1758654851 3621360 d1846f725a125d724764039d04e6ffc0 ""
   "/usr/local/texlive/2025/texmf.cnf" 1758654764.25821 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "selection.aux" 1779824665.53895 1216 ee947eeb443c0c2c386c51076113b6e4 "pdflatex"
-  "selection.out" 1779824665.53895 374 f45fe1b7fbd1299e2891cb73b003525a "pdflatex"
-  "selection.tex" 1779824662.93416 22480 8700f03f617187a26f29c5634e48fbed ""
+  "bars.png" 1780774458.22218 22820 b35c3ee6cca53411719e374d9543bb02 ""
+  "boxes.png" 1780774458.23175 26472 af8465620a43caad311b7f5065ff9266 ""
+  "selection.aux" 1780775164.82027 2557 eecedf4a18a242b303e7deac3c6a3050 "pdflatex"
+  "selection.bbl" 1780775100.9155 1754 60b02fdd4065c55bd442554a4ef14e88 "bibtex selection"
+  "selection.out" 1780775164.82027 814 0d1915c599aee1acdc1d612931bc135e "pdflatex"
+  "selection.tex" 1780775163.84418 29507 afb4346c60e6c48fa4f88ba6fa66cd9e ""
   (generated)
   "selection.aux"
   "selection.log"

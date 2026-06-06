@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: selection.aux
+The style file: plain.bst
+Database file #1: references.bib
+Warning--empty journal in MoM
+Warning--empty year in MoM
+Warning--empty journal in SELECT
+Warning--empty year in SELECT
+Warning--empty journal in Frederickson
+Warning--empty year in Frederickson
+Warning--empty journal in SPP
+Warning--empty year in SPP
+You've used 11 entries,
+            2118 wiz_defined-function locations,
+            575 strings with 5289 characters,
+and the built_in function-call counts, 3536 in all, are:
+= -- 334
+> -- 153
+< -- 0
++ -- 63
+- -- 50
+* -- 283
+:= -- 595
+add.period$ -- 32
+call.type$ -- 11
+change.case$ -- 58
+chr.to.int$ -- 0
+cite$ -- 19
+duplicate$ -- 118
+empty$ -- 289
+format.name$ -- 50
+if$ -- 714
+int.to.chr$ -- 0
+int.to.str$ -- 11
+missing$ -- 11
+newline$ -- 57
+num.names$ -- 22
+pop$ -- 64
+preamble$ -- 1
+purify$ -- 47
+quote$ -- 0
+skip$ -- 74
+stack$ -- 0
+substring$ -- 264
+swap$ -- 7
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 42
+warning$ -- 8
+while$ -- 34
+width$ -- 13
+write$ -- 112
+(There were 8 warnings)

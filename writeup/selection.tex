@@ -5,8 +5,8 @@
 \usepackage{makecell}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usetikzlibrary{positioning,arrows.meta}
 
+\usetikzlibrary{positioning,arrows.meta}
 
 % --- theorem environments ---
 
@@ -23,7 +23,7 @@
 
 
 \begin{document}
-\title{A (Hopefully) Novel Selection Algorithm\\ in Guaranteed Linear Time}
+\title{SLAP: Faster Selection in Guaranteed Linear Time}
 \author{my name}
 \maketitle
 
@@ -57,39 +57,31 @@ Fast selection is a well-know problem where one wants to select the $k^{th}$ ele
 \label{partition_select}
 \end{algorithm}
 
-There are a few other approaches to this problem. Google AI lists a few other algorithms:
-\begin{itemize}
-    \item Introselect, which is a hybrid of these quickselect and median-of-medians
-    \item Floyd-Rivest, which uses a random sample to select a good pivot
-    \item Soft Heap Selection (Bernard Chazelle), which uses "an approximate priority queue that intentionally "corrupts" a small fraction of its keys to break information-theoretic speed limits"
-    \item The Schönhage-Paterson-Pippenger "Factory" Algorithm, which weakly orders subsets of the list 
-\end{itemize}
-I have only done a cursory look, but I haven't been able to find publications on any different methods of solving this problem. Additionally, Cormen et. al.'s \emph{Introduction to Algorithms} only mentions quickselect and median-of-medians.
-
 
 \section{Related Work}
-Selection is a well-studied problem. As stated in the introduction, the earliest solutions are quickselect REF and median-of-medians (also known as ) REF. In the years since, there have been many further explorations of the topic. 
+Selection is a well-studied problem. The first algorithm for (average-case) linear time selection was quickselect, initially published under the name FIND \cite{FIND}. This algorithm arbitrarily picks an element as the pivot; probabilistic analysis shows that it makes the selection in linear time, on average. (Intuitively, the median element is selected on average, so approximately half the list can be eliminated). However, in the worst case, only a single element is eliminated; such as when the first element is used on a sorted array. This makes the worst-case runtime $O(n^2)$.
 
-The first algorithm for (average-case) linear time selection was quickselect, initially published as WHAT WAS IT?. This algorithm arbitrarily picks an element as the pivot; probabilistic analysis shows that it makes the selection in linear time, on average. (Intuitively, the median element is selected on average, so approximately half the list can be eliminated). However, in the worst case, only a single element is eliminated; such as when the first element is used on a sorted array. This makes the worst-case runtime $O(n^2)$.
+To address this, the median-of-median algorithm (originally called PICK) was published in 1973 by Blum, Floyd, Pratt, Rivest, and Tarjan \cite{MoM}. This algorithm was a breakthrough, as it guaranteed linear time selection in its worst case. The algorithm partitions a list into groups of 5, finds the median of each group, then makes a recursive call to find the median of these medians. This guarantees a pivot that eliminates at least $\frac{3}{10}$ of the elements; geometrically reducing the array \cite{cormen}. However, in practice, the overhead of finding this pivot is large, and quickselect is usually faster, especially when a pivot is selected effectively, such as with randomness. 
 
-To address this, the median-of-median algorithm was published in DATE under the name NAME by AUTHORS. This algorithm was a breakthrough, as it guaranteed linear time selection in its worst case. The algorithm partitions a list into groups of 5, finds the median of each group, then makes a recursive call to find the median of these medians. This guarantees a pivot that eliminates at least $\frac{3}{10}$ of the elements; geometrically reducing the array. However, in practice, the overhead of finding this pivot is large, and quickselect is usually faster, especially when a pivot is selected effectively, such as with randomness. 
+Other techniques attempt to make quickselect more reliable. Introselect is a hybrid algorithm that attempts quickselect but falls back to median-of-medians after a bad run to guarantee linear time \cite{introselect}. Floyd-Rivest, initially published as SELECT \cite{SELECT}, is similar to quickselect, but takes a sample of the list and finds a statistically-sound pivot. This tends to be faster in practice; however, the  worst-case runtime is still $O(n^2)$.  
 
-Other techniques attempt to make quickselect more reliable. Introselect is a hybrid algorithm that attempts quickselect but falls back to median-of-medians after a bad run to guarantee linear time SOURCE. Floyd-Rivest is similar to quickselect, but takes a sample of the list and finds a statistically-sound pivot SOURCE. This tends to be faster in practice; however, the  worst-case runtime is still $O(n^2)$.  
+Frederickson \cite{Frederickson} presents a linear-time algorithm based on extracting a subset from a heap where the desired element can be selected directly. This method is efficient, especially when the desired element is small; however, the final selection after removing the elements from the heap needs to be done with median-of-medians or some other selection algorithm.
 
-Others have focused on the theoretical limits of the problem. 
+Other heap algorithms, such as with Chazelle's Soft Heaps \cite{Chazelle}, have been suggested. Soft heaps modify the heap data structure by "corrupting" a controlled quantity of keys to allow grouping (and thus moving) several items at once, reducing the amortized time complexity for several operations. The speed of removal operations allows a pivot to be selected in linear time. However, while this provides a linear selection algorithm, this method still incurs the overhead of repeatedly constructing soft heaps.  
 
-Techniques such as Soft Heap Selection; Schonhage Patterson Pippenger factory algorithm.
+In 2023, Serang \cite{Serang} published a preprint of a "median of heaps" algorithm using standard heaps. A heap can be represented as a binary tree, and selecting the median element from the second-largest full layer gives a good pivot. While Serang does not appear to perform a rigorous analysis, it seems that selecting a pivot in this manner gives at worst a 2:5 split for a perfect heap, as we guarantee that at least half of the elements in the parent layers as well as half the elements in the selected layer can be eliminated. However, for imperfect heaps, this split could be as poor as 2:13. Additionally, selecting a pivot in this manner has the overhead of heap construction and recursive median-finding calls.
 
-In 2019, Chen and Dumitrescu presented an analysis of a generalized median-of-median algorithm that could perform selection in linear time with groups of size 4, 3, or even 2; this contradicted the widely-repeated claim that median-of-medians needs subgroups of size 5 or more, as described in REF-CORMEN. Their key insight was applying a repeated approximate median step; instead of grouping and finding the medians of subsets once, repeating it two or more times reduces the overhead of the recursive call at the expense of a (potentially) less-ideal pivot. In the most extreme variation, with groups of size 2, the authors call the technique the hyperpair algorithm; it use 4 approximate-median passes before making a recursive call to select the pivot. 
+The Sch\"onhage Patterson Pippenger factory algorithm \cite{SPP} reduces the comparisons needed to find the median with a "factory" approach, assembling groups of elements with a center and a selected number of larger and smaller elements. Work done in creating and pruning one factory can be re-used in the construction of another, reducing the total needed comparisons. Work by Dor and Zwick \cite{DZ} further reduces the number of required comparisons. However, it appears that this algorithm and its variations are presented theoretically as lower bounds on comparision counts, and are not used in practice.  
 
-The algorithm we present in the following section could be considered a variant of this hyperpair technique; specifically, taking it to the extreme by making approximate median passes until only one element remains. However, this provides the distinction that our algorithm requires no recursive calls to select a pivot. Additionally, we prove stronger bounds on the pivot rank, and show that the average-case choice of pivot is even closer to the ideal.
+In 2019, Chen and Dumitrescu \cite{CD} presented an analysis of a generalized median-of-median algorithm that could perform selection in linear time with groups of size 4, 3, or even 2; this contradicted the widely-repeated claim that median-of-medians needs subgroups of size 5 or more, as described in Cormen et al.\ \cite{cormen}. Their key insight was applying a repeated approximate median step; instead of grouping and finding the medians of subsets once, repeating it two or more times reduces the overhead of the recursive call at the expense of a (potentially) less-ideal pivot. In the most extreme variation, with groups of size 2, the authors call the technique the hyperpair algorithm; it use 4 approximate-median passes before making a recursive call to select the pivot. 
 
-%worst-case %average-case %recursion
-%deterministic: algorithm; worst-case recurrence factor; average-case recurrence factor 
+The algorithm presented in the following section could be considered a variant of this hyperpair technique used by Chen and Dumitrescu; specifically, taking it to the extreme by making approximate median passes until only one element remains. However, this provides the distinction that our algorithm requires no recursive calls to select a pivot. 
+%This is what leads to us finding a tighter bound on the pivot?
+Additionally, we prove stronger bounds on the pivot rank, and show that the average-case choice of pivot is even closer to the ideal.
 
 \section{The Algorithm}
-My algorithm falls in the family of pivot-based selection; the novelty is in the method of efficiently choosing a pivot that is guaranteed to avoid the worst-case $O(n^2)$ complexity. 
-The mechanism, which I have dubbed \emph{Smaller/Larger Alternating Pairwise Selection}, or SLAP Selection, is simple. Consider the candidates for the pivot in distinct pairs, and eliminate the larger element. With the remaining elements, again consider them in pairs, this time eliminating the smaller of each pair. Repeat this process until there is only one element remaining, which we select at the pivot. The remainder of this analysis shows that this technique is both fast and effective.
+The proposed algorithm falls in the family of pivot-based selection; the novelty is in the method of efficiently choosing a pivot that is guaranteed to avoid the worst-case $O(n^2)$ complexity. 
+The mechanism, dubbed \emph{Smaller/Larger Alternating Pairwise Selection}, or SLAP Selection, is simple. Consider the candidates for the pivot in distinct pairs, and eliminate the larger element. With the remaining elements, again consider them in pairs, this time eliminating the smaller of each pair. Repeat this process until there is only one element remaining, which we select at the pivot. The remainder of this analysis shows that this technique is both fast and effective.
 
 \begin{algorithm}
 \caption{SLAP Pivot Selection}
@@ -102,7 +94,7 @@ The mechanism, which I have dubbed \emph{Smaller/Larger Alternating Pairwise Sel
     
         \State $L'$ = [ ] \emph{//  Selected values}
         \For{$i=0$; $i+1 < |L|$; $i += 2$}
-            \State Append $\Call{max}{l_i,l_{i+1}}$ to $L'$
+            \State Append $\Call{min}{l_i,l_{i+1}}$ to $L'$
         \EndFor
         \If{$|L|\%2 == 0$} \emph{//  If the number of elements was odd,}
             \State Append the final element of $L$ to $L'$ \emph{//  The unpaired element survives}
@@ -257,8 +249,56 @@ Fortunately, this algorithm will perform even better in practice. In fact, we pr
     \end{center} 
     And this movement to be in the upwards direction, that is, from $\frac{n}{2}$ to $\frac{7n}{12}$
 \end{proof}
+
 Hence, the expected practical performance of this algorithm is much closer to the ideal pivot choice of rank $\frac{n}{2}$. 
 
-%As noted in Chen and D, if not selecting the median, you can have a better split by selecting if you want the pivot to fall on the smaller or larger side. Coupled with influencing the drift by skipping "balancing" cycle, this could be really big 
+
+\section{Experiments}
+To test the efficiency of SLAP selection, the algorithm was implemented in C++. For comparison, quickselect (with a randomized pivot), median-of-medians, and the Chen-Dumitrescu Hybrid algorithm (the fastest linear-time algorithm in CITE, by a margin of at least $18\%$) were implemented; std::nth\_element from the C++ standard library was also utilized. 
+
+The algorithm implementations were relatively naive. Effort was made to maintain cache coherence, and (a variation of) Hoare partitioning was used. However, besides compiling with the -O3 flag, no particular optimization techniques were employed. For a fair comparison with a library method such as std::nth\_element, other techniques could be utilized, such as eliminating recursion, or switching to a sorting-based selection on sufficiently small lists. However, as a general benchmark, the naive implementation is sufficient. There is one caveat. For simplicity, the partition subroutine employed by all implementations divides the array into a lower portion (less than or equal to the pivot), the pivot, and the upper portion (strictly greater than the pivot). This implementation is vulnerable to the degenerate case of an excessive number of repeated elements; if the array is homogenous, only one element will be eliminated per cycle, and the runtime will be $O(n^2)$. A 3-way partitioning of the array into a lower portion strictly less than the pivot, the elements equal to the pivot, and elements larger than the pivot maintains the same time complexity and avoids this degenerate case, but is more complicated and slightly slower to implement. 
+
+Similarly to the approach by Chen and Dumitrescu, $1,000$ trials were performed on vectors of $10$ million elements. Elements were uniform random integers from $1$ to $100$ million with repeats allowed, making a degenerate array statistically impossible. Each list was generated from a seeded distribution, so every algorithm was run on identical arrays in the same order.   
+
+The results of the experiments are summarized in figures REF1 REF2. The library function, std::nth\_element, was the fastest, with quickselect a close second. These methods averaged 63 and 69 milliseconds respectively to find the median. SLAP was the next-fastest candidate, with an average search time of 120 ms. The Chen-Dumitrescu hybrid algorithm averaged 148 ms, and the median-of-medians algorithm averaged 227 ms.
+
+\begin{figure}[htp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{bars.png}
+    \caption{Runtime Frequencies}
+    \label{fig:bars}
+\end{figure}
+
+\begin{figure}[htp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{boxes.png}
+    \caption{Runtimes Distribution}
+    \label{fig:boxes}
+\end{figure}
+
+
+\section{Future Work}
+There are several directions in which this research could be extended. One immediate application is optimizing the implementation. Standard optimization techniques could make SLAP selection more competitive with standard library implementations. The pivot-selection step is suitable for parallelization, especially when working with primitive types, where vectorization is a possibility. SLAP also is a viable candidate for the fallback algorithm in Introselect-style implementations, as it is relatively fast for a guaranteed-linear-time algorithm.
+
+SLAP could also be adapted to be more efficient for non-median selection. Alexandrescu CITE notes that "median-of-medians is specialized in finding the median... performance... degrades considerably when selecting order statistics away from the median". However, SLAP can compensate for this. Besides the slightly-uneven expected split, by repeating a higher (or lower) element elimination pass, the expected pivot position can be shifted away from the median to give a better split. More testing is needed, however, to determine how practical this is; variance in actual pivot may cause enough poor splits to offset any gain.
+
+In a similar vein, it may be possible to re-use work in selecting a pivot to find viable candidates for future pivots, such as performing further selection passes on eliminated candidates. However, unlike the standard SLAP selection, this approach is susceptible to bias depending on what elements are eliminated, which may not make it an effective use of time. 
+
+\section{Discussion}
+Thank you for looking at my analysis. In addition to any other feedback you might have, I would greatly appreciate your thoughts on the following points:
+
+\begin{itemize}
+    \item Am I missing anything obvious in my review of the literature/history of the problem? 
+    \item Would you consider SLAP to be a member of your hyperpair algorithm family, or a family of its own? On one hand, it seems to be taking the hyperpair median selection process you employ to its extreme. On the other hand, it lacks a recursive call to find a true median-of-medians to use as the pivot, which seems to be a distinguishing feature of the family of algorithms you present. 
+    \item Is this research of scholarly interest? As mentioned in my email, there is unfortunately no one at my previous institution who works on algorithms, so I don't have a good frame of reference. From what I can tell, I have a novel selection algorithm (or at least a novel variation), and even if you only consider this a hyperpair variation, I have found stronger bounds on the pivot choice.
+    \subitem If this is of interest, could you please provide me with some guidance on what my next steps should be?
+\end{itemize}
+
+Finally, I wanted to include an AI disclaimer. This algorithm and writeup is 100\% human-generated. However, I did ask ChatGPT for editorial feedback. It provided some suggestions on formatting and layout, as well as identifying some "weak" or "unclear" parts of the proof, which I took into consideration. However, it did not generate any of the content in this document.
+
+\newpage
+%Testing with the 3-way partitioning was only slightly slower
+\bibliographystyle{plain}   % or another style like apalike, ieeetr, etc.
+\bibliography{references} % without the .bib extension
 
 \end{document}

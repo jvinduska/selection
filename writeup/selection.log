@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  26 MAY 2026 14:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  6 JUN 2026 14:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/home/joseph/Writeups/selection.tex
-(/home/joseph/Writeups/selection.tex
+**/home/joseph/selection/writeup/selection.tex
+(/home/joseph/selection/writeup/selection.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amscls/amsart.cls
@@ -927,28 +927,50 @@ Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on inp
 [4]
 
 [5]
+Overfull \hbox (10.94765pt too wide) in paragraph at lines 263--264
+[]\OT1/cmr/m/n/10 The re-sults of the ex-per-i-ments are sum-ma-rized in fig-ures REF1 REF2. The li-brary func-tion, std::nth[]element,
+ []
 
-[6] (./selection.aux)
+
+
+[6]
+<bars.png, id=116, 462.528pt x 346.896pt>
+File: bars.png Graphic file (type png)
+<use bars.png>
+Package pdftex.def Info: bars.png  used on input line 267.
+(pdftex.def)             Requested size: 352.31625pt x 264.25241pt.
+<boxes.png, id=118, 462.528pt x 346.896pt>
+File: boxes.png Graphic file (type png)
+<use boxes.png>
+Package pdftex.def Info: boxes.png  used on input line 274.
+(pdftex.def)             Requested size: 352.31625pt x 264.25241pt.
+
+
+[7 <./bars.png>]
+
+[8 <./boxes.png>] (./selection.bbl)
+
+[9] (./selection.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
  ***********
 Package rerunfilecheck Info: File `selection.out' has not changed.
-(rerunfilecheck)             Checksum: F45FE1B7FBD1299E2891CB73B003525A;374.
+(rerunfilecheck)             Checksum: 0D1915C599AEE1ACDC1D612931BC135E;814.
  ) 
 Here is how much of TeX's memory you used:
- 26632 strings out of 467797
- 500177 string characters out of 5431809
- 884967 words of memory out of 5000000
- 54654 multiletter control sequences out of 15000+600000
- 644570 words of font info for 108 fonts, out of 8000000 for 9000
+ 26697 strings out of 467797
+ 501064 string characters out of 5431809
+ 883381 words of memory out of 5000000
+ 54695 multiletter control sequences out of 15000+600000
+ 644922 words of font info for 109 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 98i,10n,105p,1018b,581s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathb10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathb7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on selection.pdf (6 pages, 201399 bytes).
+ 98i,10n,105p,1320b,601s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathb10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathb7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on selection.pdf (9 pages, 271240 bytes).
 PDF statistics:
- 163 PDF objects out of 1000 (max. 8388607)
- 115 compressed objects within 2 object streams
- 19 named destinations out of 1000 (max. 500000)
- 37 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 233 PDF objects out of 1000 (max. 8388607)
+ 176 compressed objects within 2 object streams
+ 39 named destinations out of 1000 (max. 500000)
+ 79 words of extra memory for PDF output out of 10000 (max. 10000000)
 
