@@ -3,6 +3,7 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: selection.aux
 The style file: plain.bst
 Database file #1: references.bib
+Warning--empty booktitle in Alexandrescu
 Warning--empty journal in MoM
 Warning--empty year in MoM
 Warning--empty journal in SELECT
@@ -11,45 +12,45 @@ Warning--empty journal in Frederickson
 Warning--empty year in Frederickson
 Warning--empty journal in SPP
 Warning--empty year in SPP
-You've used 11 entries,
+You've used 12 entries,
             2118 wiz_defined-function locations,
-            575 strings with 5289 characters,
-and the built_in function-call counts, 3536 in all, are:
-= -- 334
-> -- 153
+            581 strings with 5367 characters,
+and the built_in function-call counts, 3766 in all, are:
+= -- 353
+> -- 160
 < -- 0
-+ -- 63
-- -- 50
-* -- 283
-:= -- 595
-add.period$ -- 32
-call.type$ -- 11
-change.case$ -- 58
++ -- 66
+- -- 52
+* -- 293
+:= -- 633
+add.period$ -- 35
+call.type$ -- 12
+change.case$ -- 62
 chr.to.int$ -- 0
-cite$ -- 19
-duplicate$ -- 118
-empty$ -- 289
-format.name$ -- 50
-if$ -- 714
+cite$ -- 21
+duplicate$ -- 131
+empty$ -- 315
+format.name$ -- 52
+if$ -- 763
 int.to.chr$ -- 0
-int.to.str$ -- 11
-missing$ -- 11
-newline$ -- 57
-num.names$ -- 22
-pop$ -- 64
+int.to.str$ -- 12
+missing$ -- 12
+newline$ -- 62
+num.names$ -- 24
+pop$ -- 73
 preamble$ -- 1
-purify$ -- 47
+purify$ -- 50
 quote$ -- 0
-skip$ -- 74
+skip$ -- 81
 stack$ -- 0
-substring$ -- 264
-swap$ -- 7
+substring$ -- 269
+swap$ -- 8
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 42
-warning$ -- 8
-while$ -- 34
-width$ -- 13
-write$ -- 112
-(There were 8 warnings)
+type$ -- 46
+warning$ -- 9
+while$ -- 36
+width$ -- 14
+write$ -- 121
+(There were 9 warnings)

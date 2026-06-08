@@ -1,5 +1,10 @@
 \begin{thebibliography}{10}
 
+\bibitem{Alexandrescu}
+Andrei Alexandrescu.
+\newblock Fast deterministic selection.
+\newblock 06 2017.
+
 \bibitem{MoM}
 Manuel Blum, Robert~W. Floyd, Vaughan Pratt, Ronald~L. Rivest, and Robert~E. Tarjan.
 \newblock Time bounds for selection.
