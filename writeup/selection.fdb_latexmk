@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex selection"] 1780940991.52778 "selection.aux" "selection.bbl" "selection" 1780941094.55452 0
+["bibtex selection"] 1780940991.52778 "selection.aux" "selection.bbl" "selection" 1781115865.95146 0
   "./references.bib" 1780940256.1725 8457 cdfb51267bd0e3785e5cbc046c7768a5 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/base/plain.bst" 1292289607 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "selection.aux" 1780941094.21119 2392 b8d7becc5d8725867fd46bb45b2b32a0 "pdflatex"
+  "selection.aux" 1781115865.33508 2392 b8d7becc5d8725867fd46bb45b2b32a0 "pdflatex"
   (generated)
   "selection.bbl"
   "selection.blg"
   (rewritten before read)
-["pdflatex"] 1780941093.53498 "/home/joseph/selection/writeup/selection.tex" "selection.pdf" "selection" 1780941094.55467 0
-  "/home/joseph/selection/writeup/selection.tex" 1780941093.21119 29740 04867d018da008c5bd724bee8b306a7d ""
+["pdflatex"] 1781115864.15156 "/home/joseph/selection/writeup/selection.tex" "selection.pdf" "selection" 1781115865.95168 0
+  "/home/joseph/selection/writeup/selection.tex" 1781115863.60249 29839 0fb2cce5a355994953f31f9e139c510f ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -240,10 +240,10 @@
   "/usr/local/texlive/2025/texmf.cnf" 1758654764.25821 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
   "bars.png" 1780774458.22218 22820 b35c3ee6cca53411719e374d9543bb02 ""
   "boxes.png" 1780774458.23175 26472 af8465620a43caad311b7f5065ff9266 ""
-  "selection.aux" 1780941094.21119 2392 b8d7becc5d8725867fd46bb45b2b32a0 "pdflatex"
+  "selection.aux" 1781115865.33508 2392 b8d7becc5d8725867fd46bb45b2b32a0 "pdflatex"
   "selection.bbl" 1780940991.70133 1858 617875af5739e494cc651c6f1e0d9ffc "bibtex selection"
-  "selection.out" 1780941094.21119 612 c1037e2994c80388f2319e8915a75313 "pdflatex"
-  "selection.tex" 1780941093.21119 29740 04867d018da008c5bd724bee8b306a7d ""
+  "selection.out" 1781115865.33508 612 c1037e2994c80388f2319e8915a75313 "pdflatex"
+  "selection.tex" 1781115863.60249 29839 0fb2cce5a355994953f31f9e139c510f ""
   (generated)
   "selection.aux"
   "selection.log"

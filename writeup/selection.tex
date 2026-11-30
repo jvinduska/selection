@@ -263,7 +263,7 @@ The algorithm implementations were relatively naive. Effort was made to maintain
 
 Similarly to the approach by Chen and Dumitrescu, $1,000$ trials were performed on vectors of $10$ million elements. Elements were uniform random integers from $1$ to $100$ million with repeats allowed, making a degenerate array statistically impossible. Each list was generated from a seeded distribution, so every algorithm was run on identical arrays in the same order.   
 
-The results of the experiments are summarized in figures \ref{fig:bars} and \ref{fig:boxes}. The library function, std::nth\_element, was the fastest, with quickselect a close second. These methods averaged 63 and 69 milliseconds respectively to find the median. SLAP was the next-fastest candidate, with an average search time of 120 ms. The Chen-Dumitrescu hybrid algorithm averaged 148 ms, and the median-of-medians algorithm averaged 227 ms.
+The results of the experiments are summarized in figures \ref{fig:bars} and \ref{fig:boxes}. The library function, std::nth\_element, was the fastest, with quickselect a close second. These methods averaged 63 and 69 milliseconds respectively to find the median. SLAP was the next-fastest candidate, with an average search time of 120 ms. The Chen-Dumitrescu hybrid algorithm averaged 148 ms, and the median-of-medians algorithm averaged 227 ms. The full code and analysis is available on GitHub at \url{https://github.com/jvinduska/selection}.
 
 \begin{figure}[htp]
     \centering
