@@ -62,77 +62,99 @@
 % \label{partition_select}
 % \end{algorithm}
 
-We introduce a novel hyperpair-based selection algorithm. Worst case is $O(N^2)$ but vanishingly unlikely. Present the algorithm, prove the worst-case, analyze the average-case, show empirical results.
+
+
+In this document, we introduce a novel hyperpair-based selection algorithm. While our algorithms, like quickselect, is $O(n^2)$ in the worst case, we show that this is vanishingly unlikely due to the iterative pivot-selection mechanism. Combined with a conjecture from empirical data, we prove average-case $O(n)$ runtime. We begin with a brief history selection and of related work before presenting our algorithm. We then introduce the principles used to model our selection procedure, and present exact probability distributions for pivot ranks on lists of up to $2^{14}$ elements. We prove that asymptotically, the selected pivot has relative rank $\frac{1}{\phi}$ where $\phi$ is the golden ratio, then examine some of the potential limitations of the procedure. We follow with a brief discussion of experimental results, including runtimes competitive with library implementations. Finally, the appendix discusses further justification for our assumptions used in our proof of average-case runtime. 
 
 \section{Related Work}
 
-The algorithm we present could be considered a variant of existing algorithms, such as the hyperpair technique of Chen and Dumitrescu \cite{CD}.
+Selection is a well-studied problem. The first algorithm for (average-case) linear time selection was quickselect, initially published under the name FIND \cite{FIND}. This algorithm arbitrarily picks an element as the pivot; probabilistic analysis shows that it makes the selection in linear time, on average. (Intuitively, the median element is selected on average, so approximately half the list can be eliminated). However, in the worst case, only a single element is eliminated; such as when the first element is used on a sorted array. This makes the worst-case runtime $O(n^2)$.
+
+To address this, the median-of-median algorithm (originally called PICK) was published in 1973 by Blum, Floyd, Pratt, Rivest, and Tarjan \cite{MoM}. This algorithm was a breakthrough, as it guaranteed linear time selection in its worst case. The algorithm partitions a list into groups of 5, finds the median of each group, then makes a recursive call to find the median of these medians. This guarantees a pivot that eliminates at least $\frac{3}{10}$ of the elements; geometrically reducing the array \cite{cormen}. However, in practice, the overhead of finding this pivot is large, and quickselect is usually faster, especially when a pivot is selected effectively, such as with randomness. 
+
+Other techniques attempt to make quickselect more reliable. Introselect is a hybrid algorithm that attempts quickselect but falls back to median-of-medians after a bad run to guarantee linear time \cite{introselect}. Floyd-Rivest, initially published as SELECT \cite{SELECT}, is similar to quickselect, but takes a sample of the list and finds a statistically-sound pivot. This tends to be faster in practice; however, the  worst-case runtime is still $O(n^2)$.  
+
+Frederickson \cite{Frederickson} presents a linear-time algorithm based on extracting a subset from a heap from which the desired element can be selected directly. This method is efficient, especially when the desired element is small; however, the final selection after removing the elements from the heap needs to be done with median-of-medians or some other selection algorithm.
+
+Other heap algorithms, such as with Chazelle's Soft Heaps \cite{Chazelle}, have been suggested. Soft heaps modify the heap data structure by ``corrupting'' a controlled quantity of keys to allow grouping (and thus moving) several items at once, reducing the amortized time complexity for several operations. The speed of removal operations allows a pivot to be selected in linear time. However, while this provides a linear selection algorithm, this method still incurs the overhead of repeatedly constructing soft heaps.  
+
+In 2023, Serang \cite{Serang} published a preprint of a ``median of heaps'' algorithm using standard heaps. A heap can be represented as a binary tree, and selecting the median element from the second-largest full layer gives a good pivot. While Serang does not appear to perform a rigorous analysis, it seems that selecting a pivot in this manner gives at worst a 2:5 split for a perfect heap, as we guarantee that at least half of the elements in the parent layers as well as half the elements in the selected layer can be eliminated. However, for imperfect heaps, this split could be as poor as 2:13. Additionally, selecting a pivot in this manner has the overhead of heap construction and recursive median-finding calls.
+
+The Sch\"onhage Patterson Pippenger factory algorithm \cite{SPP} reduces the comparisons needed to find the median with a ``factory'' approach, assembling groups of elements with a center and a selected number of larger and smaller elements. Work done in creating and pruning one factory can be re-used in the construction of another, reducing the total needed comparisons. Work by Dor and Zwick \cite{DZ} further reduces the number of required comparisons. However, it appears that this algorithm and its variations are presented theoretically as lower bounds on comparision counts, and are not used in practice.  
+
+In 2019, Chen and Dumitrescu \cite{CD} presented an analysis of a generalized median-of-median algorithm that could perform selection in linear time with groups of size 4, 3, or even 2; this contradicted the widely-repeated claim that median-of-medians needs subgroups of size 5 or more, as described in Cormen et al.\ \cite{cormen}. Their key insight was applying a repeated approximate median step; instead of grouping and finding the medians of subsets once, repeating it two or more times reduces the overhead of the recursive call at the expense of a (potentially) less-ideal pivot. In the most extreme variation, with groups of size 2, the authors call the technique the hyperpair algorithm; it use 4 approximate-median passes before making a recursive call to select the pivot. 
+
+The algorithm presented in the following section could be considered a variant of this hyperpair technique used by Chen and Dumitrescu; specifically, taking it to the extreme by making approximate median passes until only one element remains. However, unlike the median-of-medians family, there is no recursive call to select the secodary median. In fact, from this approach, we prove stronger bounds on the pivot rank, and show that the average-case choice of pivot is even closer to the ideal.
+
 
 
 \section{The Algorithm}
 The proposed algorithm falls in the family of pivot-based selection; the novelty is in the method of efficiently choosing a pivot that is almost guaranteed to avoid the worst-case $O(n^2)$ complexity. 
-The mechanism, dubbed \emph{Smaller/Larger Alternating Pairwise Selection}, or SLAP Selection, is simple. Consider the candidates for the pivot in distinct pairs, and eliminate the larger element. With the remaining elements, again consider them in pairs, this time eliminating the smaller of each pair. Repeat this process until there is only one element remaining, which we select at the pivot. The remainder of this analysis shows that this technique is both fast and effective.
+The mechanism, dubbed \emph{Smaller/Larger Alternating Pairwise Selection}, or SLAP Selection, is simple. Consider the candidates for the pivot in distinct pairs, and eliminate the larger element. With the remaining elements, again consider them in pairs, this time eliminating the smaller of each pair. Repeat this process until there is only one element remaining, which we select at the pivot. The remainder of this analysis shows that this technique is both fast and effective. This process is described in Algorithm \ref{SLAP_pivot}
 
+\input{algorithms/pivot_selection.tex}
+
+%
+% TODO: Reference appropriate literature
+%
 In literature such as XXX, this would be described as a XXX hyperpair.
 
-Choosing a pivot with this process can be recognized as taking linear time. Choosing a pivot from $n$ candidates requires first $\frac{n}{2}$ comparisons between candidates; then $\frac{n}{4}$ comparisons, then $\frac{n}{8}$ comparisons, and so on; this is easy to recognize as $\approx n = O(n)$ comparisons to make the selection. As an added benefit, if permuting the data is acceptable, the algorithm requires $O(1)$ space. As elements are selected, we can swap them towards the head of the list, which allows us to maintain spacial locality for further selection passes. Furthermore, the pivot partitioning can also be done in-place.  
 
-% \begin{algorithm}
-% \caption{SLAP Pivot Selection}
-% \begin{algorithmic}[1]
-% \Function{choose\_pivot}{$L$}
-%     \Statex \textbf{Input:}
-%     \Statex \hspace{\algorithmicindent} $L$: \emph{List of values}
+We will examine the properties of a pivot selected in this method. Note that, to maintain the desired properties, the pivot must be selected from a list where the size is exactly a power of 2. The useful properties from this pivot selection procedure come from elements being subjected to repeated rounds of comparison and elimination. If we attempt the procedure on a list of $2^k+1$ elements, with the rule that the unpaired element survives for free, the last element in the list gets a "free ride" to the final comparison round. Depending on the parity, it it possible for the maximum or minimum element in the list to be chosen as the pivot, undermining our analysis and guarantees from the following sections. In the remainder of this analysis, we will assume list sides are all powers of 2. Fortunately, in practice, truncating the list to the largest possible $2^k$ elements is sufficient for all following guarantees to hold, although some arguments, such as the average-case linear time of selection, converge at potentially a slower rate.
 
-%     \While{$|L| > 1$}
-    
-%         \State $L'$ = [ ] \emph{//  Selected values}
-%         \For{$i=0$; $i+1 < |L|$; $i$+=$2$}
-%             \State Append $\Call{min}{l_i,l_{i+1}}$ to $L'$
-%         \EndFor
-%         \If{$|L|\%2 == 0$} \emph{//  If the number of elements was odd,}
-%             \State Append the final element of $L$ to $L'$ \emph{//  The unpaired element survives}
-%         \EndIf
 
-%         \If{$|L'|=1$}
-%             \State \Return the only element in $L'$
-%         \EndIf
+It is straightforward to see that 
+\begin{theorem}
+    \label{th:pick_pivot}
+    Using SLAP, selecting a pivot from $n$ elements requires at most $n = O(n)$ comparisons
+\end{theorem}
 
-%         \State $L$ = [ ] \emph{//  Selected values}
-%         \For{$i=0$; $i+1 < |L'|$; $i$+=$2$}
-%             \State Append $\Call{max}{l'_i,l'_{i+1}}$ to $L$
-%         \EndFor
-%         \If{$|L'|\%2 == 0$} \emph{//  If the number of elements was odd,}
-%             \State Append the final element of $L'$ to $L$ \emph{//  The unpaired element survives}
-%         \EndIf
+\begin{proof}
+    On our first pass, we have $n$ elements, and pairs are considered, giving  $\frac{n}{2}$ comparisons.
+    Our second pass has $\frac{n}{2}$ elements, requiring $\frac{n}{4}$ comparisons, and so on. Thus, our total comparisons are bounded by
+    \begin{center}        
+        \begin{align*}
+            & \frac{n}{2} + \frac{n}{4} + \frac{n}{8} + \dots \\
+            &= \frac{n}{2} \cdot \frac{1}{1 - \frac{1}{2}} \\
+            &= n
+        \end{align*}
+    \end{center}
+\end{proof}
 
-%     \EndWhile
-%     \State \Return $l \in L$
-% \EndFunction
+As an added benefit, if permuting the data is acceptable, the algorithm requires $O(1)$ space. As elements are selected, we can swap them towards the head of the list, which allows us to maintain spacial locality for further selection passes. Furthermore, the pivot partitioning can also be done in-place.  
 
-% \end{algorithmic}
-% \label{PIE_pivot}
-% \end{algorithm}
 
-We will examine the properties of a pivot selected in this method. Initially, we only consider lists where the number of elements is a power of 2; we address other lists in the implementation section.
 
 
 \section{General Model}
-To begin, let us define a few preliminaries. In a list of $n$ elements, we assign each one a \emph{rank}, $k$, from $1$ to $n$. Adapting the definition of ... 
+To begin, let us define a few preliminaries. In a list of $n$ elements, we assign each one a \emph{rank}, $k$, from $1$ to $n$.  
+\begin{definition}
+    Adapting the definition of Cormen et al. \cite{cormen}, let $rank(k)$ of an element $k\in K$ be the position at which $k$ would be placed if $K$ was sorted.
+\end{definition}%
+
 Notice that for any rank $k$, we can construct a set of greater and lesser elements. Call these sets $G$ and $L$ respectively. Additionally, we will exclude the element paired with $k$ from these sets. Let $g$ and $l$ refer to arbitrary elements of these sets. 
+
+We analyze the choice of pivot with a recursive construction. The pivot selected from a list of $1$ or $2$ elements is trivial and deterministic, depending only on whether one starts with smaller or larger elimination. We can then determine the selection probabilities for elements in a list twice the size. This list has $n$ elements, and we know the survival probabilities from any rank $k$ from the previous equations. As we know an elimination round sends surviving elements to a list of exactly half the size, for a given element, its survival odds, and the probability of each rank it can be sent to, is sufficient to calculate its probability of surviving to the end. 
 
 Some properties of the pivot selection procedure are immediately obvious; in a larger-elimination round, rank $k$ has a survival probability of $\frac{n-k}{n-1}$, and in a smaller-elimination round, survival probability of $\frac{k-1}{n-1}$. 
 
-We analyze the choice of pivot with a recursive construction. The pivot selected from a list of $1$ or $2$ elements is trivial and deterministic, depending only on whether one starts with smaller or larger elimination. We can then determine the selection probabilities for elements in a list twice the size. This list has $n$ elements, and we know the survival probabilities from any rank $k$ from the previous equations. If we knew what ranks it could be sent to, and what the odds of each rank are, we can compute the overall survival odds as (the odds of surviving this round) $\cdot \sum{\text{all k'}}$(odds of survival from this rank). 
+Notice that the new rank $k'$ depends only on the number of $L$ elements that survive; $k' = |L'|+1$. The number of $L$ elements that survive, in turn, depend on the specific pairings. In a smaller-elimination round, $gg$, $gl$, and $lg$ pairings all send a $g$ element to the next round; only a $ll$ pairing sends an $l$ element forwards. Similarly, in larger-elimination, each $ll$, $gl$, and $lg$ pairing yields an $l$ element while a $gg$ pairing only yields a $g$ element. Fortunately, there is a distribution we can use to model this problem. Levene \ref{Levene} published a distribution with a combinatorial interpretation of card matching: drawing pairs of cards from a deck, and wanting to determine the number of pairs with the same suit. Fortunately, this describes our situation exactly. We want to randomly select pairs of elements from $G$ and $L$ and count the number of $gg$ and $ll$ pairings. Let $|ll|$ refer to the number of $ll$ pairings, and similarly, $|gg|$, $|gl|$, and $|lg|$. Furthermore, let $n$ be the total number of pairings, or $|gg|+|ll|+|gl|+|lg|$.
+Simplifying the context to drawing pairs of elements from a pool with two types, Levene's equations give the probability of a specific count of pairs as 
+\begin{align*}
+P(|gg|,|ll|,|gl|+|lg|) = \frac{n!|G|!|L|!}{(2n)!}\frac{2^{n-|gg|-|ll|}}{|gg|!|ll|!(|gl|+|lg|)!}
+\end{align*}
 
-Notice that the new rank $k'$ depends only on the number of $L$ elements that survive; $k' = |L'|+1$. The number of $L$ elements that survive, in turn, depend on the specific pairings. In a smaller-elimination round, $gg$, $gl$, and $lg$ pairings all send a $g$ element to the next round; only a $ll$ pairing sends an $l$ element forwards. Similarly, in larger-elimination, each $ll$, $gl$, and $lg$ pairing yields an $l$ element while a $gg$ pairing only yields a $g$ element. Fortunately, there is a distribution we can use to model this problem. Levene CITE published a distribution with a combinatorial interpretation of card matching: drawing pairs of cards from a deck, and wanting to determine the number of pairs with the same suit. Fortunately, this describes our situation exactly. We want to randomly select pairs of elements from $G$ and $L$ and count the number of $gg$ and $ll$ pairings.
 
-To effectively use Levene's formula, one additional fact is necessary. Notice that we will likely have a number of "forced" $gg$ or $ll$ pairings-- if $|G|\neq|L|$, then it is impossible for all pairings to be of the type $gl$ or $lg$. The number of forced pairings is $abs(|G|-|L|)/2$. A more subtle fact of the remaining elements is that the number of $gg$ and $ll$ pairings must be the same. By construction, we know we have the same number of $G$ and $L$ non-forced elements remaining. We also know that all elements must be paired. Suppose we end up with $x$ pairings of $gg$, $y$ pairings of $gl$ or $lg$, and $z$ pairings of $ll$. This accounts for $2x + y$ elements of $G$, and $y + 2z$ elements of $L$. However, since these two sums must be equal, $x = z$ and the number of $gg$ and $ll$ pairings must be equal as well.
+To effectively use Levene's formula, we need one additional fact, as we must specify the count of each type of pairing. Notice that we will likely have a number of "forced" $gg$ or $ll$ pairings-- if $|G|\neq|L|$, then it is impossible for all pairings to be of the type $gl$ or $lg$. The number of forced pairings is $abs(|G|-|L|)/2$. However, this leads to a more subtle fact of the remaining elements:
+\begin{lemma}
+    After removing "forced" $gg$ or $ll$ pairings, the number of remaining $gg$ and $ll$ pairings must be equal.
+\end{lemma}
+\begin{proof}
+By construction, removing the forced pairings leaves the same number of $G$ and $L$ elements remaining. We also know that all elements must be paired. Suppose we end up with $x$ pairings of type $gg$, $y$ pairings of type $gl$ or $lg$, and $z$ pairings of $ll$. This accounts for $2x + y$ elements of $G$, and $y + 2z$ elements of $L$. However, since these two sums must be equal, we find $x = z$ and the number of $gg$ and $ll$ pairings must be equal as well.    
+\end{proof}
 
-Let $|ll|$ refer to the number of $ll$ pairings, and similarly, $|gg|$, $|gl|$, and $|lg|$. Furthermore, let $n$ be the total number of pairings, or $|gg|+|ll|+|gl|+|lg|$. The probability of pairings of these numbers is then 
-$P = \frac{n!|G|!|L|!}{(2n)!}\frac{2^{n-|gg|-|ll|}}{|gg|!|ll|!(|gl|+|lg|)!}$ by Levene's formula, for our particular scenario with only two types to match. 
 
-Our number of forced pairings gives us a starting condition on $|gg|$ and $|ll|$, and as we know they grow at the same rate, we can iterate until they contain all elements (or all but one of each, if $|G|$ and $|L|$ are odd). By applying basic dynamic programming techniques, we can calculate exact survival probabilities for each rank in lists of relatively small size. Figure \ref{distributions} and probability Table \ref{percentiles} summarize these findings for a subset of lists up to $2^14$ elements.
+Our number of forced pairings gives us a starting condition on $|gg|$ and $|ll|$, and as we know they grow at the same rate, we can iterate from the minimum quantities until they contain all elements (or all but one of each, if $|G|$ and $|L|$ are odd). By applying standard dynamic programming techniques, we can calculate exact survival probabilities for each rank in lists of relatively small size. Figure \ref{distributions} and probability Table \ref{percentiles} summarize these findings for a subset of lists up to $2^14$ elements.
 
 \begin{figure}
   \caption{Exact probability distributions for pivot selection in shuffled lists of various sizes}
@@ -193,29 +215,46 @@ Our number of forced pairings gives us a starting condition on $|gg|$ and $|ll|$
 % \end{center}
 
 
+Notice that the distribution is approximately normally-distributed, centered near $0.6$, with decreasing relative variance as $n$ grows. In fact,  
+\begin{theorem}
+    As list size $n\rightarrow \infty$, the selected pivot's relative rank converges to $\frac{1}{\phi}$, where $\phi$ is the golden ratio.
+\end{theorem}
 
-
-%
-%
-%
-
-Notice that the distribution is approximately normally-distributed, centered near $0.6$, with decreasing relative variance as $n$ grows. In fact, as $n\rightarrow \infty$, the pivot converges to $\frac{1}{\phi}$ where $\phi$ is the golden ratio, as we will now prove.
-
-We again turn to Levene's work. A slight adaptation of equation 8 shows that asymptotically, the proportion of elements that are $ll$ is $\frac{|L|}{|L|+|G|}^2$ and similarly the portion of $gg$ elements is $\frac{|G|}{|L|+|G|}^2$. Taking the limit of equation 14 shows us that the relative variance on these values falls towards 0. (Full derivation in Appendix XXX)
+\begin{proof}
+We again turn to Levene's work. A slight adaptation of equation 8 shows that asymptotically, the proportion of pairings that are $ll$ is $\frac{|L|}{|L|+|G|}^2 = \left(\frac{|L|}{n}\right)^2$ and similarly the proportion of $gg$ pairings is $\frac{|G|}{|L|+|G|}^2 = \left(\frac{|G|}{n}\right)^2$. 
+Levene notes that for large numbers of objects, the distribution is approximately normal. Further, the asymptotic variance is bounded by $\frac{n}{4}$, (see Appendix A) and thus the standard deviation is at most $\frac{\sqrt{n}}{2}$. From this, we find the relative standard deviation is bounded by $\frac{1}{2 \sqrt{n}}$, which goes to zero as $n$ approaches infinity. Thus, for sufficiently large list, we can treat the expected pairing types as exact.  
 
 Assuming we start with a smaller-elimination round, let us find the fixed point. Since our list size is near infinity, let $L$ and $G$ represent the proportion of elements of the associated type.
-Assuming element $k$ survives our round, its new rank depends on the number of smaller elements that survive, which can only come from $ll$ pairs. The proportion of $ll$ pairs is $L^2$,
-In the next round, we have $L'=L^2$ and $G'=1-L^2$. Elements with a rank below $k$ can be produced by a $ll$, $gl$, or $lg$ pair; these make up $1-|gg| = 1-G'^2$ of the population. Thus, after two rounds, if $k$ survives, its expected rank is $1-G'^2 = 1 - (1-L^2)^2 = 1 - (1 -2L^2 + L^4) = 2L^2 - L^4$. We want this expected rank to be equal to our initial rank $k=L$, giving $L = 2L^2 - L^4$; solving gives only one solution between $0$ and $1$, which is $L = \frac{\sqrt{5}-1}{2} = \frac{1+\sqrt{5}}{2}-\frac{2}{2} = \phi - 1 = \frac{1}{\phi} \approxeq 0.6180$. If instead we start with a larger-elimination round, the process is symmetric, and we find the fixed point to be $1-\frac{1}{\phi}$.
+Assuming element $k$ survives our round, its new rank depends on the number of smaller elements that survive, which can only come from $ll$ pairs, and the proportion of $ll$ pairs is $L^2$. Thus, in the next round, we have $L'=L^2$ and $G'=1-L^2$. Elements with a rank below $k$ survive from a $ll$, $gl$, or $lg$ pair; these make up $1-|gg'| = 1-G'^2$ of the population. Thus, after two rounds, if $k$ survives, its expected rank is $1-G'^2 = 1 - (1-L^2)^2 = 1 - (1 -2L^2 + L^4) = 2L^2 - L^4$. 
 
-While this is the \emph{expected} fixed point, it is still possible for a catastrophic run. In fact, using this hyperpair selection technique, is is only possible to guarantee that CHECK $\sqrt{n}$ elements are eliminated by the pivot.
+We want this expected rank to be equal to our initial rank $k \approxeq L$, giving $L = 2L^2 - L^4$; solving gives only one solution between $0$ and $1$, which is $L = \frac{\sqrt{5}-1}{2} = \frac{1+\sqrt{5}}{2}-\frac{2}{2} = \phi - 1 = \frac{1}{\phi} \approxeq 0.6180$. Note that if instead we start with a larger-elimination round, the process is symmetric, and we find the fixed point to be $1-\frac{1}{\phi}$.
 
-Lemma: at worst, only $sqrt(n)$ elements are larger/smaller than the pivot. 
-Notice that by symmetry, we want the same amount of smaller and larger elimination passes since whichever we have less of will have the worse bound. Suppose we want to force some element $k$ to survive. In the last larger-elimination round, it must be paired with some element larger than $k$; in the second-to-last larger-elimination round, both of those must be paired with elements larger than $k$, and so on. If we have $x$ larger-elimination (and smaller-elimination) rounds, we must have $2^x-1$ larger (and smaller) elements for $k$ to survive. The $2x$ rounds must sum to the $log_2(n)$ rounds required to reduce the list to a single element. Thus, the number of each type of round is $x = \frac{log_2(n)}{2}$. Plugging this in to the number of larger (or smaller) elements eliminated, we get $2^{\frac{log_2(n)}{2}} = \sqrt{n}$. Thus, it is possible to construct instances where a SLAP pivot only eliminated $\sqrt{n}$ elements, which is insufficient for linear-time selection.
-
-However, in practice, this seems exceedingly unlikely. It requires a very particular arrangement of elements, and further research is needed to determine if it is possible for such an arrangement to persist or recur. Practical implementations move elements to maintain cache coherence between the survivors of each step, and elements face additional churn during the partitioning phase. Another alternative, although more computationally expensive, is to shuffle all or a portion of the list before selecting a pivot. 
+\end{proof}
 
 
-We conjecture that for a sufficiently large list of $n$ elements, the probability of selecting a pivot of relative rank within $\delta$ of the fixed pont monotonically increases for sufficiently large $n$ and $\delta$. In addition to the empirical evidence from our calculation of distributions, we provide a sketch of a theoretical argument to this point in Appendix A. Under this convergence assumption, it is simple to prove that SLAP provides average-case linear selection. From Table \ref{percentiles}, we see that at just 1024 elements, we have a 90\% chance of selecting a pivot that eliminates at least 32\% of the list. Suppose we assume no elements are eliminated otherwise. It takes at most $-log_{0.68}(n)$ useful pivots to partition the list to a single element, and as we know that a pivot has a 90\% chance of being useful. By definition, we expect it to take $1.\overline{1}$ attempts to chose a useful pivot. We expect 1.11 attempts at each list size, and each attempt takes linear time. Since on each success, the list size is reduced geometrically, we find the total work to be bounded by $1.1n + 1.1n\cdot0.68 + 1.1n\cdot0.68^2 + ... \leq 3.44n = O(n)$ by the geometric formula.    
+
+
+While this is the \emph{expected} fixed point, it is still possible for a catastrophic run. In fact, using this hyperpair selection technique, it is possible to construct scenarios where only $\sqrt{n}$ elements are eliminated by the pivot.
+
+
+\begin{lemma}
+    In the worst case, a SLAP pivot may only eliminate $sqrt(n)$
+\end{lemma}
+\begin{proof}
+Notice that by symmetry, we want the same amount of smaller and larger elimination passes since whichever we have less of will have a weaker bound. Suppose we want to force some element $k$ to survive. In the last larger-elimination round, it must be paired with some element larger than $k$; in the second-to-last larger-elimination round, both of those must be paired with elements larger than $k$, and so on. If we have $x$ larger-elimination (and smaller-elimination) rounds, we must have $2^x-1$ larger (and smaller) elements for $k$ to survive. The $2x$ rounds must sum to the $log_2(n)$ rounds required to reduce the list to a single element. Thus, the number of each type of round is $x = \frac{log_2(n)}{2}$. Plugging this in to the number of larger (or smaller) elements eliminated, we get $2^{\frac{log_2(n)}{2}} = \sqrt{n}$. 
+\end{proof}
+
+Thus, it is possible to construct instances where a SLAP pivot only eliminated $\sqrt{n}$ elements, which is insufficient for linear-time selection. However, in practice, this seems exceedingly unlikely. It requires a very particular arrangement of elements, and further research is needed to determine if it is possible for such an arrangement to persist or recur. Practical implementations move elements to maintain cache coherence between the survivors of each step, and elements face additional churn during the partitioning phase. Another alternative, although more computationally expensive, is to shuffle all or a portion of the list before selecting a pivot. 
+
+\section{Average-Case Performance}
+We conjecture that for a sufficiently large list of $n$ elements, the probability of selecting a pivot of relative rank within $\delta$ of the fixed pont monotonically increases for sufficiently large $n$ and $\delta$. In addition to the empirical evidence from our calculation of distributions, we provide a sketch of a theoretical argument to this point in Appendix A. Under this convergence assumption, it is simple to prove that SLAP provides average-case linear selection. From Table \ref{percentiles}, we see that at just 1024 elements, we have a 90\% chance of selecting a pivot that eliminates at least 32\% of the list; the percentiles on all larger lists observed are at least as strong. Suppose we assume no elements are eliminated when a pivot is selected from below the $5^{th}$ or above the $95^{th}$ percentile. Under these conditions, we are able to prove
+
+\begin{theorem}
+    Average-case SLAP selection takes $O(n)$ time
+\end{theorem}
+\begin{proof}
+    Each useful pivot eliminates at least $32\%$ of the list, which means it takes at most $-log_{0.68}(n) \approxeq log_{1.47}(n)$ useful pivots to reduce the list to a single element. We know that a pivot has at least a 90\% chance of being useful, so definition, we expect it to take at most $1.\overline{1}$ attempts to chose a useful pivot. From Theorem \ref{th:pick_pivot}, we know finding a pivot takes linear time. Since successful pivots reduce the list size geometrically, our total work is bounded by $1.1n + 1.1n\cdot0.68 + 1.1n\cdot0.68^2 + ... \leq 3.44n = O(n)$ by the geometric formula 
+\end{proof}    
 
 % For sufficiently large $n$, variance approaches $0$. 
 % In fact, this model is sufficient to prove average-case linear selection. We prove that for a rank $k<\frac{1}{\phi}$, after exactly 2 rounds, we expect $k' < k$, and for $k'>\frac{1}{\phi}$, we expect $k' > k$. From Levene's equations, we observe that in case 1, starting with smaller-elimination, we expect $k$ to go to $k^2$ with $O(\frac{1}{n})$ error. With larger-elimination, we go to $1-(1-k)^2$, also with $O(\frac{1}{n})$. Thus we expect $k' = 1 - (1-k^2)^2$. Substituting $\frac{1}{\phi}+\delta$ for $k$ gives $k'>k$ and $\frac{1}{\phi}-\delta$ gives $k' < k$ as desired. There is a variance term worth mentioning. However, Levene notes that the distribution of pairs (and thus the shift in rank in each round) is approximately normally-distributed, meaning a shift of $n$ upwards is as likely as a shift of $n$ downwards. Any chance of the value going the "wrong" way in either of the rounds has, by symmetry, at least the same chance of going further the "right" direction. Additionally, since we are working with relative rank, any drift in one round may be canceled by opposing drift of the same magnitude in the following round. 
@@ -241,12 +280,8 @@ We conjecture that for a sufficiently large list of $n$ elements, the probabilit
 
 
 
-In our practical implementation of SLAP, there is one caveat to keep in mind. The procedure operates on lists with lengths that are powers of $2$. To maintain algorithmic guarantees, this is, in fact a requirement. Fortunately, it can be met and the previous guarantees upheld by selecting a maximally-sized subset of the list and finding the pivot from that; the subset is at least $\frac{n}{2}$ elements, so the pivot is expected to eliminate at least .... of the elements, and the previous proof holds, albeit with a slower geometric ratio. 
-To see why this is necessary, consider a list of size $2^k+1$ with the rule that the unpaired element survives for free. After $k$ rounds, we have some element and the final element, but it is the first comparison with the element at the end of the list; depending on the direction of elimination, the maximum (or minimum) element could be selected, even undermining our $O(\sqrt{n})$ elimination guarantee. 
-
-
 \section{Experimental Results}
-Implementations of SLAP were compared to a variety of other algorithms, both worst-case O(n) (median-of-medians, Chen-Dumitrescu hybrid) and average-case O(n) (quickselect, std\:\:nth\_element). Across several trials of various parameters, SLAP fell approximately halfway in between the worst-case and average-case algorithms, although it demonstrated low variance comparable to the worst-case O(n) algorithms. We also experimented with vectorized selection algorithms, specifically the x86-simd-sort library. In these trials, the library's pivot selection call was replaced with a vectorized version of the SLAP procedure, and the partitioning and concluding sorting steps were left as default. Once more, SLAP demonstrated runtime approximately twice that of the fastest implementation, and in this case, the variance was more similar. Some select trials are summarized in Figure \ref{initial}.
+Implementations of SLAP were compared to a variety of other algorithms, both worst-case O(n) (median-of-medians, Chen-Dumitrescu hybrid) and average-case O(n) (quickselect, std\:\:nth\_element). Across several trials of various parameters, SLAP fell approximately halfway in between the worst-case and average-case algorithms, although it demonstrated low variance comparable to the worst-case O(n) algorithms. We also experimented with vectorized selection algorithms, specifically the x86-simd-sort library. In these trials, the library's pivot selection call was replaced with a vectorized version of the SLAP procedure, and the partitioning and concluding sorting steps were left as default. Once more, SLAP demonstrated runtime approximately twice that of the fastest implementation, and in this case, the variance was more similar. Some select trials are summarized in Figure \ref{fig:initial}.
 
 \begin{figure}[htbp]
     \centering
@@ -266,7 +301,7 @@ Some results from these experiments were showed to a LLM, which suggested experi
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/slap_sample_boxes.png} 
+    \includegraphics[width=0.8\textwidth]{images/x86_sample_boxes.png} 
     \caption{Sampling, Vectorized}
     \label{fig:sampling_vec}
 \end{figure}
@@ -275,18 +310,23 @@ There are a few other potential optimizations or potential variants worth discus
 Another experiment involved finding both the lower and upper pivots. The first round effectively performs both smaller-elimination and larger-elimination simultaneously, so calculating both pivots requires only $1.5x$ the work of finding one. However, the additional cost of doing a two-way partition made the gains from using both pivots minimal, and these trials have been excluded from the results. However, with a more efficient dual-partitioning scheme, this may be a viable improvement. 
 
 
-\section{Appendix: Evidence of monotonic convergence of distribution}
 
-under full smaller and larger cycles
+\section{Appendix A: Evidence of monotonic convergence of distribution}
+We present an argument for why, at sufficient scale, the distribution of pivot probabilities monotonically converges to its fixed point. 
+% under full smaller and larger cycles
 
 For sufficiently large $n$, the element with relative rank $k$ goes to rank $k^2$ after a smaller-elimination round, and from $k^2$ to $1 - (1-k^2)^2$ after the larger-elimination round. However, Levene notes that pairings (and thus movement) is approximately normally-distributed. To account for this, we need additional factors; k goes to $k^2 + \sigma_1^2$ and then to $1 - (k^2 + \sigma_1^2)^2 - \sigma_2^2$, where $\sigma$ is the standard deviation for the current position of the element in the pairings.  
 
-From Levene's Equation, we find that variance in pairings approaches... and graphically looks like... 
-So the closer an element is to the extremes, the less variance there is in its movement.
+Levene notes that the distribution of pairings becomes approximately normal for large pools of items, and 
+adapting Levene's equation 14 to our context, we find on a list with $n$ elements, the variance of pairing counts with respect to the $k^{th}$ element asymptotically approaches 
+\begin{align*}
+    \frac{2\cdot k^2(n-k)^2}{n^3}
+\end{align*}
+Note that the variance forms a simple polynomial on $[0,n]$ with the ends at zero and the maximum at $\frac{n}{4}$ when $k=\frac{n}{2}$. Importantly, the closer an element's rank is to the extremes, the less variance there is in its movement between rounds.
 
 Fortunately, migration away from the fixed point $\frac{1}{phi}$ is exactly what we observe. If standard deviation is $0$, larger values get strictly larger and smaller values get strictly smaller after completing the two passes, although in practice, there is a small "buffer zone" where this doesn't necessarily hold due to the influence of the standard deviation term. However, it is true that "most values" move towards the extremes. This means less variance, and further movement towards the extremes in additional cycles.
 
-We now combine this with the continuous approximation of the survival probabilities: relative rank $k$ has a $k$-in-one chance of surviving smaller-elimination and a $(1-k)$-in-one chance of surviving larger-elimination. Combining this with our expected destinations, rank $k$ has a $k(1-k^2)$ chance of surviving the first full smaller-larger elimination cycle, assuming standard deviation is $0$. In fact, expanding the pattern of survival odds in table ..., one can find lower and upper bounds for which the survival probability of more extreme values always decreases. The unresolved question, however is whether the movement towards extremes while relative variance is "low" is sufficient to guarantee this in practice. Furthermore, while the survival odds approximation is accurate for large numbers of elements, it breaks down when we get to extremely small lists, such as the final $4$ elements. 
+We now combine this with the continuous approximation of the survival probabilities: relative rank $k$ has a $k$-in-one chance of surviving smaller-elimination and a $(1-k)$-in-one chance of surviving larger-elimination. Combining this with our expected destinations, rank $k$ has a $k(1-k^2)$ chance of surviving the first full smaller-larger elimination cycle, assuming standard deviation is $0$. In fact, expanding the pattern of survival odds in table \ref{goesto}, one can find lower and upper bounds for which the survival probability of more extreme values always decreases. The unresolved question, however is whether the movement towards extremes while relative variance is "low" is sufficient to guarantee this in practice. Furthermore, while the survival odds approximation is accurate for large numbers of elements, it breaks down when we get to extremely small lists, such as the final $4$ elements. 
 
 
 %
@@ -294,6 +334,7 @@ We now combine this with the continuous approximation of the survival probabilit
 %
 
 \begin{center}
+    \label{goesto}
 \begin{tabular}{||c c c c||} 
  \hline
  Round & Eliminating & Survival Odds, $S$ & Expected New Rank, $R$ \\ [0.5ex] 
@@ -316,66 +357,52 @@ We now combine this with the continuous approximation of the survival probabilit
 \end{tabular}
 \end{center}
 
+In fact, for sufficiently large lists, we can prove that there is an interval containing the fixed-point where the probability of selecting an element from this interval monotonically increases. We assume that the list is large enough that the relative variance and relative standard deviation are close enough to zero that they can be ignored for the time being. Then, for an element of rank $k$, we expect it to survive with odds $k(1-k^2)$ and if it survives to be at rank $1-(1-k^2)^2$. If $k$ was less than $\frac{1}{\phi}$, this new rank is strictly lower; if it was higher, than the new rank is higher. However, notice that the survival odds of an element are at a maximum when the element has rank $\sqrt{\frac{1}{3}}\approxeq 0.577$. This means that an element beginning at a rank below $\frac{1}{\sqrt{3}}$ will drift farther and farther towards the minimum, and with each step, become increasingly unlikely to survive the next pair of elimination rounds. Similarly, elements with rank above $\frac{1}{\phi}$ will move higher and higher, also becoming less likely to survive with each round. Doubling the size of the list only increased the number of cycles for which this approximation is accurate and the survival odds of the "tail" elements shrinks; so as the list size grows sufficiently large, the likelihood of outliers shrinks. However, this does not resolve the question of at what list size variance becomes low enough that this approximation becomes accurate. However, due to the observed monotone convergence, we suspect it holds even on relatively small lists.  
 
 
-General Model
-    Pick rank k;
-        Survival odds   
-        G and L elements; GG LL etc.
-    Assuming survival in one round lets us determine rank in next list from pairing counts 
-        GG and LL mus be the same (proof)
-    Probability for each number of pairings can be calculated with Levene's distribution;
-    We have a base case; so we can brute-force check each element's one-round survival odds and all possible new ranks; with a bit of dynamic programming, we generate these tables.
-        Notice convergence to 1/phi; variance shrinking; 
-    Proof that fixed-point is 1/phi
-        Levene's distribution: pairings are what you expect, relative variance goes to 0 as n goes to infinity
-    Technically possible for bad choice; can only guarantee sqrt(n) elimination; (prove/cite)
+
+% General Model
+%     Pick rank k;
+%         Survival odds   
+%         G and L elements; GG LL etc.
+%     Assuming survival in one round lets us determine rank in next list from pairing counts 
+%         GG and LL mus be the same (proof)
+%     Probability for each number of pairings can be calculated with Levene's distribution;
+%     We have a base case; so we can brute-force check each element's one-round survival odds and all possible new ranks; with a bit of dynamic programming, we generate these tables.
+%         Notice convergence to 1/phi; variance shrinking; 
+%     Proof that fixed-point is 1/phi
+%         Levene's distribution: pairings are what you expect, relative variance goes to 0 as n goes to infinity
+%     Technically possible for bad choice; can only guarantee sqrt(n) elimination; (prove/cite)
 
 
-    We have evidence that this frequently gives a pivot near the middle, etc; will prove that this method is linear-time on average. 
-    Conjecture: the confidence that the pivot is in [0.5,0.75) monotonically increases as list size doubles
-        Define k as a relative rank
-    Thus, with x\% certainty, we know we eliminate at least 25\% of the list, which gives geometric convergence; if we assume a bad pivot does literally nothing, we need to do a selection 1/(x\%) times at each level, but this only increased the time by a constant factor. 
-    Addressing non-power-of-2 lists:
-        $2^k$+1 gives an element a free ride and breaks the model
-        Round down to the nearest power of 2; still guarantees (x/2)\%; sufficient for proof to hold;
-            In practice, likely much better; also possible to duplicate/revive elements when close to next power of 2
+%     We have evidence that this frequently gives a pivot near the middle, etc; will prove that this method is linear-time on average. 
+%     Conjecture: the confidence that the pivot is in [0.5,0.75) monotonically increases as list size doubles
+%         Define k as a relative rank
+%     Thus, with x\% certainty, we know we eliminate at least 25\% of the list, which gives geometric convergence; if we assume a bad pivot does literally nothing, we need to do a selection 1/(x\%) times at each level, but this only increased the time by a constant factor. 
+%     Addressing non-power-of-2 lists:
+%         $2^k$+1 gives an element a free ride and breaks the model
+%         Round down to the nearest power of 2; still guarantees (x/2)\%; sufficient for proof to hold;
+%             In practice, likely much better; also possible to duplicate/revive elements when close to next power of 2
         
 
-    Experiments:
-        In the middle
-        Vectorizing only seleciton beats std::nth by 1/3
-        Plugging in to vectorized gives 2x vectorized;
-            Sampling 1/16 beats by 10\%
-            Fixed 16k beats by 15\%
+%     Experiments:
+%         In the middle
+%         Vectorizing only seleciton beats std::nth by 1/3
+%         Plugging in to vectorized gives 2x vectorized;
+%             Sampling 1/16 beats by 10\%
+%             Fixed 16k beats by 15\%
 
-    Optimizations:
-        Sample; rank depends on uniform random order statistic
-        Pick 40 or 60 as preferred
-            Two pivots at once
+%     Optimizations:
+%         Sample; rank depends on uniform random order statistic
+%         Pick 40 or 60 as preferred
+%             Two pivots at once
 
-    Conjecture: "churn" in practical implementations (grouping winners; partitioning) makes multiple bad pivots very hard, perhaps impossible.
+%     Conjecture: "churn" in practical implementations (grouping winners; partitioning) makes multiple bad pivots very hard, perhaps impossible.
 
-    Future work: Prove sampling effectiveness; more experimental/practical implementations 
+%     Future work: Prove sampling effectiveness; more experimental/practical implementations 
 
 
 
-% \begin{theorem}
-%     Using SLAP, selecting a pivot from $n$ elements requires at most $n$ comparisons
-% \end{theorem}
-
-% \begin{proof}
-%     On our first pass, we have $n$ elements, and each pair is considered for $\lfloor \frac{n}{2} \rfloor$ comparisons.
-%     Our second pass has $\lceil \frac{n}{2} \rceil$ elements, requiring $\lfloor \frac{n}{4} \rfloor$ comparisons, and so on. Thus, our total comparisons are 
-%     \begin{center}        
-%         \begin{align*}
-%             & \lfloor \frac{n}{2} \rfloor + \lfloor \frac{n}{4} \rfloor + \lfloor \frac{n}{8} \rfloor + \dots \\
-%             & \leq \frac{n}{2} + \frac{n}{4} + \frac{n}{8} + \dots \\
-%             &= \frac{n}{2} \cdot \frac{1}{1 - \frac{1}{2}} \\
-%             &= n
-%         \end{align*}
-%     \end{center}
-% \end{proof}
 
 % \section{Average-Case Pivot}
 % With respect to a given rank k, it is easy to see the odds of survival during a pairwise-elimination round are X and X depend on whether the smaller or larger pairs are eliminated. 

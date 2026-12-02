@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  30 NOV 2026 16:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.23)  1 DEC 2026 18:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -896,7 +896,6 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 Package hyperref Info: Link coloring OFF on input line 32.
- (./SLAP.out) (./SLAP.out)
 \@outlinefile=\write4
 \openout4 = `SLAP.out'.
 
@@ -920,63 +919,136 @@ LaTeX Font Info:    Trying to load font information for U+esvect on input line 3
 File: uesvect.fd 
 )
 
+LaTeX Warning: Citation `FIND' on page 1 undefined on input line 71.
+
+
+LaTeX Warning: Citation `MoM' on page 1 undefined on input line 73.
+
+
+LaTeX Warning: Citation `cormen' on page 1 undefined on input line 73.
+
+
+LaTeX Warning: Citation `introselect' on page 1 undefined on input line 75.
+
+
+LaTeX Warning: Citation `SELECT' on page 1 undefined on input line 75.
+
+
+LaTeX Warning: Citation `Frederickson' on page 1 undefined on input line 77.
+
+
+LaTeX Warning: Citation `Chazelle' on page 1 undefined on input line 79.
+
+
+
 [1
 
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-<images/2_4.png, id=50, 462.528pt x 346.896pt>
-File: images/2_4.png Graphic file (type png)
-<use images/2_4.png>
-Package pdftex.def Info: images/2_4.png  used on input line 142.
-(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
-<images/2_8.png, id=52, 462.528pt x 346.896pt>
-File: images/2_8.png Graphic file (type png)
-<use images/2_8.png>
-Package pdftex.def Info: images/2_8.png  used on input line 146.
-(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
-<images/2_12.png, id=53, 462.528pt x 346.896pt>
-File: images/2_12.png Graphic file (type png)
-<use images/2_12.png>
-Package pdftex.def Info: images/2_12.png  used on input line 152.
-(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
-<images/2_14.png, id=54, 462.528pt x 346.896pt>
-File: images/2_14.png Graphic file (type png)
-<use images/2_14.png>
-Package pdftex.def Info: images/2_14.png  used on input line 156.
-(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
 
+LaTeX Warning: Citation `Serang' on page 2 undefined on input line 81.
+
+
+LaTeX Warning: Citation `SPP' on page 2 undefined on input line 83.
+
+
+LaTeX Warning: Citation `DZ' on page 2 undefined on input line 83.
+
+
+LaTeX Warning: Citation `CD' on page 2 undefined on input line 85.
+
+
+LaTeX Warning: Citation `cormen' on page 2 undefined on input line 85.
+
+
+LaTeX Warning: Reference `SLAP_pivot' on page 2 undefined on input line 93.
+
+(./algorithms/pivot_selection.tex
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 2.
+)
 
 [2]
 
-[3 <./images/2_4.png> <./images/2_8.png> <./images/2_12.png> <./images/2_14.png>]
+LaTeX Warning: Citation `cormen' on page 3 undefined on input line 132.
 
-LaTeX Warning: Reference `initial' on page 4 undefined on input line 249.
 
-<images/slap_boxes.png, id=74, 462.528pt x 346.896pt>
-File: images/slap_boxes.png Graphic file (type png)
-<use images/slap_boxes.png>
-Package pdftex.def Info: images/slap_boxes.png  used on input line 253.
-(pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
+
+[3]
+
+LaTeX Warning: Reference `Levene' on page 4 undefined on input line 141.
+
+
+LaTeX Warning: Reference `distributions' on page 4 undefined on input line 157.
+
+
+LaTeX Warning: Reference `percentiles' on page 4 undefined on input line 157.
+
+<images/2_4.png, id=42, 462.528pt x 346.896pt>
+File: images/2_4.png Graphic file (type png)
+<use images/2_4.png>
+Package pdftex.def Info: images/2_4.png  used on input line 164.
+(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
+<images/2_8.png, id=44, 462.528pt x 346.896pt>
+File: images/2_8.png Graphic file (type png)
+<use images/2_8.png>
+Package pdftex.def Info: images/2_8.png  used on input line 168.
+(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
+<images/2_12.png, id=45, 462.528pt x 346.896pt>
+File: images/2_12.png Graphic file (type png)
+<use images/2_12.png>
+Package pdftex.def Info: images/2_12.png  used on input line 174.
+(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
+<images/2_14.png, id=46, 462.528pt x 346.896pt>
+File: images/2_14.png Graphic file (type png)
+<use images/2_14.png>
+Package pdftex.def Info: images/2_14.png  used on input line 178.
+(pdftex.def)             Requested size: 211.38832pt x 158.54192pt.
 
 
 [4]
-<images/slap_sample_boxes.png, id=81, 462.528pt x 346.896pt>
+
+[5 <./images/2_4.png> <./images/2_8.png> <./images/2_12.png> <./images/2_14.png>]
+
+LaTeX Warning: Reference `percentiles' on page 6 undefined on input line 250.
+
+
+LaTeX Warning: Reference `th:pick_pivot' on page 6 undefined on input line 256.
+
+
+LaTeX Warning: Reference `fig:initial' on page 6 undefined on input line 284.
+
+
+
+[6]
+<images/slap_boxes.png, id=74, 462.528pt x 346.896pt>
+File: images/slap_boxes.png Graphic file (type png)
+<use images/slap_boxes.png>
+Package pdftex.def Info: images/slap_boxes.png  used on input line 288.
+(pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
+<images/slap_sample_boxes.png, id=75, 462.528pt x 346.896pt>
 File: images/slap_sample_boxes.png Graphic file (type png)
 <use images/slap_sample_boxes.png>
-Package pdftex.def Info: images/slap_sample_boxes.png  used on input line 262.
+Package pdftex.def Info: images/slap_sample_boxes.png  used on input line 297.
 (pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
-File: images/slap_sample_boxes.png Graphic file (type png)
-<use images/slap_sample_boxes.png>
-Package pdftex.def Info: images/slap_sample_boxes.png  used on input line 269.
+<images/x86_sample_boxes.png, id=76, 462.528pt x 346.896pt>
+File: images/x86_sample_boxes.png Graphic file (type png)
+<use images/x86_sample_boxes.png>
+Package pdftex.def Info: images/x86_sample_boxes.png  used on input line 304.
 (pdftex.def)             Requested size: 375.80544pt x 281.86818pt.
 
 
-[5 <./images/slap_boxes.png>]
+[7 <./images/slap_boxes.png>]
 
-[6 <./images/slap_sample_boxes.png>]
+[8 <./images/slap_sample_boxes.png> <./images/x86_sample_boxes.png>]
 
-[7] (./SLAP.bbl)
+LaTeX Warning: Reference `goesto' on page 9 undefined on input line 329.
 
-[8] (./SLAP.aux)
+
+
+[9]
+
+[10] (./SLAP.bbl)
+
+[11] (./SLAP.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
@@ -985,22 +1057,31 @@ L3 programming layer <2025-09-02>
 
 LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: File `SLAP.out' has not changed.
-(rerunfilecheck)             Checksum: D9AD46384752811F7B55EEE81B6A59EB;933.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `SLAP.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `SLAP.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  8D8ADADEA79C047AD16BF6D941E26C61;1112.
  ) 
 Here is how much of TeX's memory you used:
- 26421 strings out of 467797
- 499214 string characters out of 5431809
- 886405 words of memory out of 5000000
- 54589 multiletter control sequences out of 15000+600000
- 647829 words of font info for 119 fonts, out of 8000000 for 9000
+ 26523 strings out of 467797
+ 501318 string characters out of 5431809
+ 884956 words of memory out of 5000000
+ 54669 multiletter control sequences out of 15000+600000
+ 648732 words of font info for 122 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,8n,105p,1260b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on SLAP.pdf (8 pages, 307884 bytes).
+ 98i,9n,105p,1644b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/matha7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathb7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/mathabx-type1/mathx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on SLAP.pdf (11 pages, 369225 bytes).
 PDF statistics:
- 180 PDF objects out of 1000 (max. 8388607)
- 124 compressed objects within 2 object streams
- 22 named destinations out of 1000 (max. 500000)
- 91 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 210 PDF objects out of 1000 (max. 8388607)
+ 143 compressed objects within 2 object streams
+ 43 named destinations out of 1000 (max. 500000)
+ 48 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,0 +1,38 @@
+\begin{algorithm}
+\caption{SLAP Pivot Selection}
+\begin{algorithmic}[1]
+\Function{choose\_pivot}{$L$}
+    \Statex \textbf{Input:}
+    \Statex \hspace{\algorithmicindent} $L$: \emph{List of values}
+
+    \State $L = L[0:2^{\lfloor log_2(|L|)\rfloor}]$ \emph{// Truncate to largest power of 2}
+
+    \While{$|L| > 1$}
+    
+        \State $L'$ = [ ] \emph{//  Selected values}
+        \For{$i=0$; $i+1 < |L|$; $i$+=$2$}
+            \State Append $\Call{min}{l_i,l_{i+1}}$ to $L'$
+        \EndFor
+        % \If{$|L|\%2 == 0$} \emph{//  If the number of elements was odd,}
+        %     \State Append the final element of $L$ to $L'$ \emph{//  The unpaired element survives}
+        % \EndIf
+
+        \If{$|L'|=1$}
+            \State \Return the only element in $L'$
+        \EndIf
+
+        \State $L$ = [ ] \emph{//  Selected values}
+        \For{$i=0$; $i+1 < |L'|$; $i$+=$2$}
+            \State Append $\Call{max}{l'_i,l'_{i+1}}$ to $L$
+        \EndFor
+        % \If{$|L'|\%2 == 0$} \emph{//  If the number of elements was odd,}
+        %     \State Append the final element of $L'$ to $L$ \emph{//  The unpaired element survives}
+        % \EndIf
+
+    \EndWhile
+    \State \Return $l \in L$
+\EndFunction
+
+\end{algorithmic}
+\label{SLAP_pivot}
+\end{algorithm}

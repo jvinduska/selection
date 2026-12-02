@@ -3,44 +3,97 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: SLAP.aux
 The style file: plain.bst
 Database file #1: references.bib
-You've used 1 entry,
+Repeated entry---line 184 of file references.bib
+ : @article{CD
+ :            ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 195 of file references.bib
+ : @book{cormen
+ :             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 204 of file references.bib
+ : @article{FIND
+ :              ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 222 of file references.bib
+ : @article{SELECT
+ :                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 239 of file references.bib
+ : @article{introselect
+ :                     ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 254 of file references.bib
+ : @article{Frederickson
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 268 of file references.bib
+ : @article{Chazelle
+ :                  ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 289 of file references.bib
+ : @article{MoM
+ :             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 304 of file references.bib
+ : @article{SPP
+ :             ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 320 of file references.bib
+ : @article{DZ
+ :            ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 334 of file references.bib
+ : @misc{Serang
+ :             ,
+I'm skipping whatever remains of this entry
+Warning--empty journal in MoM
+Warning--empty year in MoM
+Warning--empty journal in SELECT
+Warning--empty year in SELECT
+Warning--empty journal in Frederickson
+Warning--empty year in Frederickson
+Warning--empty journal in SPP
+Warning--empty year in SPP
+You've used 11 entries,
             2118 wiz_defined-function locations,
-            506 strings with 4135 characters,
-and the built_in function-call counts, 340 in all, are:
-= -- 32
-> -- 13
+            575 strings with 5279 characters,
+and the built_in function-call counts, 3536 in all, are:
+= -- 334
+> -- 153
 < -- 0
-+ -- 5
-- -- 4
-* -- 26
-:= -- 63
-add.period$ -- 3
-call.type$ -- 1
-change.case$ -- 5
++ -- 63
+- -- 50
+* -- 283
+:= -- 595
+add.period$ -- 32
+call.type$ -- 11
+change.case$ -- 58
 chr.to.int$ -- 0
-cite$ -- 1
-duplicate$ -- 11
-empty$ -- 27
-format.name$ -- 4
-if$ -- 68
+cite$ -- 19
+duplicate$ -- 118
+empty$ -- 289
+format.name$ -- 50
+if$ -- 714
 int.to.chr$ -- 0
-int.to.str$ -- 1
-missing$ -- 1
-newline$ -- 8
-num.names$ -- 2
-pop$ -- 3
+int.to.str$ -- 11
+missing$ -- 11
+newline$ -- 57
+num.names$ -- 22
+pop$ -- 64
 preamble$ -- 1
-purify$ -- 4
+purify$ -- 47
 quote$ -- 0
-skip$ -- 8
+skip$ -- 74
 stack$ -- 0
-substring$ -- 26
-swap$ -- 1
+substring$ -- 264
+swap$ -- 7
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 4
-warning$ -- 0
-while$ -- 3
-width$ -- 2
-write$ -- 13
+type$ -- 42
+warning$ -- 8
+while$ -- 34
+width$ -- 13
+write$ -- 112
+(There were 11 error messages)
